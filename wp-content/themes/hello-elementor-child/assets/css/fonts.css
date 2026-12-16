@@ -1,0 +1,15 @@
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 380 780;
+	font-display: swap;
+	src: url('../fonts/inter-latin-var.woff2') format('woff2-variations'), url('../fonts/inter-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Manrope';
+	font-style: normal;
+	font-weight: 500 800;
+	font-display: swap;
+	src: url('../fonts/manrope-latin-var.woff2') format('woff2-variations'), url('../fonts/manrope-latin-var.woff2') format('woff2');
+}

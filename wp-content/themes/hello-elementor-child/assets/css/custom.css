@@ -1,0 +1,4079 @@
+/* ==========================================================================
+   Soares & Cruz Contabilidade — design system
+
+   Built to match the house style of the agency's other sites (Geoma
+   Consultoria and Versátil Contabilidade): dark brand-colour hero, pill
+   buttons, eyebrow labels with a rule, generous section rhythm, rounded
+   cards that lift on hover, and scroll-reveal.
+
+   Palette is monochrome: the Soares logo's own navy (#0A1157, sampled from
+   the logo artwork) plus lighter tints of it for accents.
+   ========================================================================== */
+
+:root {
+	--sc-ink: #16181d;
+	--sc-navy-950: #04061f; /* hero gradient start / deepest */
+	--sc-navy-900: #0a1157; /* logo navy — primary */
+	--sc-navy-800: #161f6c; /* gradient mid */
+	--sc-navy-700: #1c2680;
+	--sc-accent-700: #16215f; /* deepest accent — hover on light */
+	--sc-accent-600: #4050dd; /* vivid action blue — links, icons, focus rings, CTA pops */
+	--sc-accent-500: #93a5de; /* accent on dark backgrounds */
+	--sc-accent-100: #e8ecf8; /* accent tint */
+	--sc-mist-50: #f6f7fb; /* cool neutral section background */
+	--sc-mist-100: #eceef5; /* cool neutral card background */
+	--sc-paper: #ffffff;
+	--sc-line: #e2e5ee;
+	--sc-line-dark: rgba(255, 255, 255, 0.14);
+	--sc-slate-600: #55585f;
+	--sc-slate-400: #8a8d92;
+	--sc-red: #dc2626;
+	--sc-green: #16a34a;
+	--sc-shadow-card: 0 1px 2px rgba(10, 17, 87, 0.04), 0 18px 40px -18px rgba(10, 17, 87, 0.25);
+	--sc-shadow-hover: 0 2px 4px rgba(10, 17, 87, 0.06), 0 28px 56px -20px rgba(10, 17, 87, 0.34);
+	--sc-radius: 20px;
+	--sc-radius-lg: 28px;
+}
+
+/* ---- base ---------------------------------------------------------------- */
+
+/* Flex children default to min-width:auto and refuse to shrink below their
+   content's intrinsic width; the .sc-col-* helpers below set their own
+   deliberate min-width to control where a row wraps. */
+.e-con {
+	min-width: 0;
+}
+
+body,
+body.elementor-page {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	color: var(--sc-ink);
+	-webkit-font-smoothing: antialiased;
+	/* Guards the full-bleed 100vw trick on .sc-legal-hero (see custom.css's
+	   "legal pages" section) — 100vw ignores the scrollbar's own width, so
+	   without this a vertical scrollbar can push that element a few
+	   pixels past the right edge and introduce horizontal scroll. */
+	overflow-x: hidden;
+}
+
+.elementor-heading-title {
+	font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	letter-spacing: -0.02em;
+	color: var(--sc-navy-900);
+}
+
+/* Elementor sets an explicit colour on every text-editor widget
+   (var(--e-global-color-text)); a direct match beats a colour merely
+   inherited from an ancestor, so reset to inherit and let the section-level
+   colour classes below do their job. */
+.elementor-widget-text-editor {
+	color: inherit;
+}
+
+a {
+	text-decoration: none;
+}
+
+::selection {
+	background: var(--sc-accent-100);
+	color: var(--sc-navy-900);
+}
+
+/* ---- layout helpers ------------------------------------------------------
+   flex-basis:0 sized purely by flex-grow — not calc(N% - Xpx). Flexbox
+   decides line-wrap against each item's un-shrunk hypothetical size, so any
+   row with a gap and items at "1 1 N%" overflows by exactly the gap and
+   force-wraps. flex-basis:0 sidesteps that; responsive stacking comes from
+   min-width instead. Elementor's own container rules are specific enough to
+   need !important here. */
+
+.sc-col-2 {
+	flex: 1 1 0 !important;
+	min-width: 320px;
+}
+
+.sc-col-3 {
+	flex: 1 1 0 !important;
+	min-width: 260px;
+}
+
+.sc-col-4 {
+	flex: 1 1 0 !important;
+	min-width: 200px;
+}
+
+@media (max-width: 860px) {
+	.sc-col-2 {
+		flex: 1 1 100% !important;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.sc-col-3,
+	.sc-col-4 {
+		flex: 1 1 100% !important;
+		min-width: 0;
+	}
+}
+
+/* ---- eyebrow labels ------------------------------------------------------ */
+
+/* Hidden sitewide — every section's small uppercase label above its title.
+   display:none (not just hiding the text) so flexbox gap doesn't leave a
+   gap where it used to sit: a display:none element is removed from layout
+   entirely, so the title becomes the first visible child with no extra
+   space before it. One rule here covers every section_header()/
+   section_header_left() call and the few standalone .sc-eyebrow usages
+   (contact_info_card's "Outros canais", the form panel's "Formulário")
+   across the whole site — no need to touch each build-*.php call site. */
+.sc-eyebrow,
+.sc-eyebrow-center {
+	display: none;
+}
+
+.sc-eyebrow,
+.sc-eyebrow p {
+	font-family: 'Manrope', sans-serif;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--sc-accent-700);
+	margin: 0;
+}
+
+.sc-eyebrow p::before {
+	content: '';
+	display: inline-block;
+	width: 26px;
+	height: 2px;
+	background: var(--sc-accent-600);
+	vertical-align: middle;
+	margin-right: 10px;
+}
+
+.sc-eyebrow-center,
+.sc-eyebrow-center p {
+	font-family: 'Manrope', sans-serif;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--sc-accent-700);
+	text-align: center;
+	margin: 0;
+}
+
+.sc-eyebrow-center p::before,
+.sc-eyebrow-center p::after {
+	content: '';
+	display: inline-block;
+	width: 26px;
+	height: 2px;
+	background: var(--sc-accent-600);
+	vertical-align: middle;
+}
+
+.sc-eyebrow-center p::before {
+	margin-right: 10px;
+}
+
+.sc-eyebrow-center p::after {
+	margin-left: 10px;
+}
+
+.sc-on-dark .sc-eyebrow,
+.sc-on-dark .sc-eyebrow p,
+.sc-on-dark .sc-eyebrow-center,
+.sc-on-dark .sc-eyebrow-center p {
+	color: var(--sc-accent-500);
+}
+
+.sc-on-dark .sc-eyebrow p::before,
+.sc-on-dark .sc-eyebrow-center p::before,
+.sc-on-dark .sc-eyebrow-center p::after {
+	background: var(--sc-accent-500);
+}
+
+/* ---- section headings ---------------------------------------------------- */
+
+.sc-section-title,
+.sc-section-title .elementor-heading-title,
+.sc-section-title-center,
+.sc-section-title-center .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	font-size: 40px;
+	/* Plain solid navy, not a gradient fill — the navy-to-accent clip used
+	   to run on every single section title sitewide, which is exactly the
+	   generic "AI landing page" tell (gradient-text headlines repeated
+	   down the whole page). The gradient now survives only on .sc-accent,
+	   as a deliberate, rare emphasis on specific hero phrases — spending
+	   it on one or two words instead of every heading is what makes it
+	   read as intentional rather than decorative default. */
+	color: var(--sc-navy-900);
+}
+
+.sc-section-title-center,
+.sc-section-title-center .elementor-heading-title {
+	text-align: center;
+}
+
+/* Standardized to match .sc-hero-subtitle's 17px — the same size now used
+   for every section-intro paragraph on the site (centered, left-aligned,
+   and on the dark hero), so body copy no longer shifts size section to
+   section. */
+.sc-section-subtitle {
+	color: var(--sc-slate-600);
+	font-size: 17px;
+	line-height: 1.7;
+}
+
+.sc-section-subtitle-center {
+	text-align: center;
+	color: var(--sc-slate-600);
+	font-size: 17px;
+	line-height: 1.7;
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.sc-on-dark .sc-section-title,
+.sc-on-dark .sc-section-title .elementor-heading-title,
+.sc-on-dark .sc-section-title-center,
+.sc-on-dark .sc-section-title-center .elementor-heading-title {
+	/* Plain white on dark sections — the navy-to-blue gradient above
+	   would read as near-invisible against navy, so it's switched off
+	   here rather than inherited. */
+	background: none;
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+}
+
+.sc-on-dark .sc-section-subtitle,
+.sc-on-dark .sc-section-subtitle-center {
+	color: rgba(255, 255, 255, 0.76);
+}
+
+/* Thin divider between "3 passos para virar cliente" and "Depoimentos"
+   (Home's "como-funciona" navy section) — sits inside a boxed() wrapper
+   so it matches the page's own content width instead of running edge to
+   edge of the viewport like a full-bleed rule would. */
+.sc-divider-on-dark {
+	border: none;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	margin: 0;
+}
+
+@media (max-width: 767px) {
+	.sc-section-title,
+	.sc-section-title .elementor-heading-title,
+	.sc-section-title-center,
+	.sc-section-title-center .elementor-heading-title {
+		font-size: 30px;
+	}
+}
+
+/* ---- section depth -------------------------------------------------------
+   The flat --sc-mist-50 sections (Sobre/Diferenciais on Home) were a plain
+   solid fill — one more stacked color block in a page of stacked color
+   blocks. A very low-opacity grain + an off-center navy tint give them
+   actual depth without introducing a new color: the grain is a single
+   inline SVG <feTurbulence> data URI (no extra asset request), and the
+   tint reuses --sc-navy-900 at 3-4% so it reads as light falling across
+   the section, not a visible shape. Both sections already have position
+   set by Elementor's own `.e-con{--position:relative}` base rule, so the
+   pseudo-element has a containing block without needing one added here. */
+#sobre-nos,
+#diferenciais {
+	position: relative;
+	isolation: isolate;
+}
+
+#sobre-nos::before,
+#diferenciais::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		radial-gradient(ellipse 900px 480px at 85% 0%, rgba(10, 17, 87, 0.05) 0%, rgba(10, 17, 87, 0) 60%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+#sobre-nos > *,
+#diferenciais > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* ---- header -------------------------------------------------------------- */
+
+/* The sticky has to sit on the Theme Builder's <header> wrapper, not on the
+   Elementor container inside it: a sticky element only travels within its
+   own containing block, and that container's parent is exactly as tall as
+   the container itself — so it would stick for zero pixels and scroll away.
+   The wrapper's parent is <body>, which gives it the whole page to stick
+   through. (Both reference sites put `sticky top-0` on the outer header
+   element for the same reason.) */
+.elementor-location-header {
+	position: sticky;
+	top: 0;
+	z-index: 200;
+}
+
+.sc-header {
+	position: relative;
+	background: rgba(255, 255, 255, 0.94);
+	backdrop-filter: saturate(140%) blur(10px);
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* The dropdown panel defaults to sitting in normal document flow (just
+   collapsed to max-height:0 while closed) instead of being taken out of
+   flow — even "closed", its margin/padding/border still added real height
+   to the flex column it shares with the toggle button, which pushed the
+   toggle to the top of that taller column instead of letting it centre
+   (there was nothing wrong with the toggle itself: align-items:center
+   only centres items that both exist on the main cross-axis, and column
+   flex-direction makes that axis vertical, so a phantom-tall sibling
+   skews the whole column). Taking it out of flow with position:absolute,
+   anchored to .sc-header above, fixes both the toggle's centring *and*
+   makes the open menu overlay cleanly below the header instead of
+   pushing page content down. */
+/* Chasing the real positioned ancestor (confirmed step by step via a live
+   DOM inspection of .offsetParent, not guessed) led all the way back to
+   Elementor's own base rule `.e-con{--position:relative}` — EVERY Container
+   between the dropdown and .sc-header (the nav column, its own inner
+   wrapper, the widget's own box) is itself an .e-con, so each one in turn
+   became the nearest positioned ancestor and "stole" the dropdown's
+   left/right/width before it could resolve against .sc-header. One rule
+   neutralising every nested .e-con's position inside the header (but not
+   .sc-header itself, which keeps the position:relative set above) finally
+   lets .sc-header become the real containing block. */
+.sc-header .e-con,
+.sc-header .elementor-nav-menu,
+.sc-header .elementor-widget-nav-menu {
+	position: static;
+}
+
+.sc-header .elementor-nav-menu__container.elementor-nav-menu--dropdown {
+	position: absolute !important;
+	top: 100% !important;
+	left: 12px !important;
+	right: 12px !important;
+	width: auto !important;
+	margin-top: 8px !important;
+	z-index: 9999;
+}
+
+.sc-header.is-scrolled {
+	border-bottom-color: var(--sc-line);
+	box-shadow: 0 10px 30px -22px rgba(10, 17, 87, 0.45);
+}
+
+/* The nav-menu widget's <ul> defaults to flex-wrap:wrap — with 5 items and
+   a 30px gap it was sitting right at the wrapping threshold, so it silently
+   claimed a near-empty second line. That line's row-gap alone (30px) was
+   inflating the <ul>'s height well past its one visible line of text, and
+   since nothing was actually on that phantom second line, no amount of
+   align-items/align-self/margin:auto on the visible items had anything to
+   centre against. Forcing nowrap removes the phantom line entirely, so the
+   <ul> shrinks to its real (one-line) height and centres correctly in the
+   header via the widget's own default vertical centring. */
+.sc-header .elementor-nav-menu {
+	flex-wrap: nowrap !important;
+	gap: 44px;
+}
+
+.sc-header .elementor-item {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 500;
+	font-size: 16.5px;
+	color: var(--sc-navy-900);
+	padding: 6px 0 !important;
+	position: relative;
+	transition: color 0.2s ease;
+}
+
+/* The nav-menu widget's own default CSS colours .elementor-item-active,
+   .highlighted (anchor scroll-spy) AND :hover with the kit's global accent
+   colour (a light blue) permanently — overridden here so the current-page
+   item matches the rest, and hover turns the site's own dark navy instead
+   of that lighter accent. */
+.sc-header .elementor-item.elementor-item-active,
+.sc-header .elementor-item.highlighted,
+.sc-header .elementor-item:hover {
+	color: var(--sc-navy-900) !important;
+}
+
+.sc-header .elementor-item:after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 100%;
+	bottom: -2px;
+	height: 2px;
+	background: #000000;
+	transition: right 0.25s ease;
+}
+
+.sc-header .elementor-item:hover:after {
+	right: 0;
+}
+
+.sc-header-logo img {
+	height: 54px;
+	width: auto;
+	max-width: none;
+}
+
+@media (max-width: 767px) {
+	.sc-header-logo img {
+		height: 38px;
+	}
+}
+
+/* ---- header 3-column layout (logo / centered nav / client button) --------
+   Same gotcha .sc-cta-banner-buttons already works around: an Elementor
+   Container defaults to width:100% regardless of content_width, and that
+   explicit width wins over flex-grow/_flex_size as the resolved flex-basis.
+   With three columns side by side all silently claiming 100% of the row,
+   only the first (logo) actually got it — nav collapsed to ~20px and the
+   button landed far past the header's right edge (confirmed by inspecting
+   the live layout). These two classes make that explicit instead of
+   accidental: the outer columns hug their content, the middle one fills
+   whatever space is left and centers the menu within it. */
+.sc-header-col-auto {
+	width: auto !important;
+	flex-basis: auto !important;
+	flex-grow: 0 !important;
+	flex-shrink: 0 !important;
+}
+
+.sc-header-col-fill {
+	width: auto !important;
+	flex-basis: 0 !important;
+	flex-grow: 1 !important;
+	flex-shrink: 1 !important;
+}
+
+/* ---- header "Área do Cliente" link ---------------------------------------
+   Compact rectangular button, not another .sc-btn pill variant — matches
+   the reference the client sent: small border-radius, small type, solid
+   navy fill. Lives beside the nav, not inside .sc-services-grid or any
+   shared button set, so its own small class is simpler than forcing it
+   through w_button()'s pill-shaped variants. */
+.sc-header-client-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 12px 20px;
+	border: 1.5px solid var(--sc-navy-900);
+	border-radius: 10px;
+	background: var(--sc-navy-900);
+	font-family: 'Manrope', sans-serif;
+	font-weight: 600;
+	font-size: 15px;
+	color: #fff;
+	white-space: nowrap;
+	transition: transform 0.2s ease;
+}
+
+.sc-header-client-btn:hover {
+	transform: scale(1.05);
+}
+
+/* Hello Elementor's parent-theme header-footer.css ships a bare
+   `a:hover{color:#222}` rule, which (being a plain anchor, no hover rule
+   of its own set a color before) wins over this button's non-hover
+   `color:#fff` by specificity alone — keep the white text on hover too. */
+a.sc-header-client-btn:hover {
+	color: #fff !important;
+}
+
+.sc-header-client-btn svg {
+	flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+	/* The nav drops to the hamburger toggle at this same breakpoint —
+	   logo + toggle + full button text was too tight on tablet widths, so
+	   the label hides and only the icon (in its own small square) stays,
+	   same footprint as the hamburger beside it. */
+	.sc-header-client-btn {
+		padding: 11px;
+	}
+	.sc-header-client-btn-label {
+		display: none;
+	}
+}
+
+.sc-historia-logo img {
+	height: 64px;
+	width: auto;
+	max-width: none;
+	margin: 28px 0 20px;
+}
+
+@media (max-width: 767px) {
+	.sc-historia-logo img {
+		height: 46px;
+	}
+}
+
+.sc-header .elementor-menu-toggle {
+	color: #fff;
+	background: var(--sc-navy-900);
+	border-radius: var(--sc-radius);
+	padding: 8px;
+}
+
+/* Elementor's own icon CSS hardcodes a dark fill on the svg itself (not
+   currentColor), which otherwise wins over the white `color` set above. */
+.sc-header .elementor-menu-toggle svg {
+	fill: #fff;
+}
+
+.sc-header .elementor-nav-menu--dropdown {
+	background: #fff;
+	border: 1px solid var(--sc-line);
+	box-shadow: var(--sc-shadow-card);
+	border-radius: 18px;
+	padding: 10px;
+}
+
+.sc-header .elementor-nav-menu--dropdown .elementor-item {
+	color: var(--sc-navy-900);
+	padding: 10px 14px !important;
+	border-radius: 10px;
+}
+
+.sc-header .elementor-nav-menu--dropdown .elementor-item:after {
+	display: none;
+}
+
+.sc-header .elementor-nav-menu--dropdown .elementor-item:hover {
+	background: var(--sc-mist-50);
+}
+
+/* Current-page item in the mobile/tablet dropdown — company-blue fill +
+   white text, instead of just the plain navy text colour every other item
+   in the dropdown gets (see .elementor-item-active above, which applies
+   site-wide and would otherwise win here too: both are !important, so this
+   more specific selector is needed to override it). */
+.sc-header .elementor-nav-menu--dropdown .elementor-item.elementor-item-active,
+.sc-header .elementor-nav-menu--dropdown .elementor-item.highlighted {
+	background: var(--sc-navy-900) !important;
+	color: #fff !important;
+}
+
+/* ---- buttons -------------------------------------------------------------
+   Colour/radius/padding are set natively on the Button widget (see
+   w_button() in _build/elementor-helpers.php) — the Advanced-tab "CSS
+   Classes" control only reaches this outer wrapper, not the inner
+   .elementor-button link, so only type and motion live here. */
+
+.sc-btn .elementor-button {
+	font-family: 'Manrope', sans-serif !important;
+	font-weight: 700 !important;
+	font-size: 14.5px !important;
+	letter-spacing: -0.005em;
+	transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease !important;
+}
+
+.sc-btn .elementor-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 16px 30px -16px rgba(10, 17, 87, 0.5);
+}
+
+/* ---- hero ---------------------------------------------------------------- */
+
+.sc-hero {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(135deg, var(--sc-navy-950) 0%, var(--sc-navy-900) 48%, var(--sc-navy-800) 100%);
+}
+
+/* Home hero only — white instead of the dark gradient every other hero
+   uses. The compound selector (vs. a bare .sc-home-hero rule) beats
+   .sc-hero's own background on specificity regardless of source order. */
+.sc-hero.sc-home-hero {
+	background: #fff;
+}
+
+.sc-hero-title,
+.sc-hero-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: -0.025em;
+	font-size: 54px;
+	color: var(--sc-navy-900) !important;
+}
+
+/* Accent-blue highlight for a key phrase inline within the heading — on
+   the hero's white background now, not the dark one this comment used to
+   describe, so the darker accent-600 (not the pale accent-500 meant for
+   dark backgrounds) is what actually reads here. */
+.sc-accent {
+	color: var(--sc-accent-600);
+	background: linear-gradient(135deg, var(--sc-navy-900) 0%, var(--sc-accent-600) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* Keeps "em lucro para sua empresa" on one line at desktop/tablet widths —
+   plain white-space:nowrap instead of &nbsp; chaining, since this needs to
+   fall back to normal wrapping on narrow screens (nbsp can't be undone by
+   CSS; this can). */
+.sc-hero-title-nowrap {
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.sc-hero-title-nowrap {
+		white-space: normal;
+	}
+}
+
+.sc-hero-subtitle {
+	color: var(--sc-slate-600);
+	font-size: 18.5px;
+	line-height: 1.7;
+	max-width: 540px;
+}
+
+.sc-hero-trust-caption p {
+	color: rgba(255, 255, 255, 0.55);
+	font-size: 13.5px;
+	line-height: 1.5;
+	margin: 0;
+}
+
+/* ---- hero quick stats (Home) — plain number + label, divider lines,  ----
+   no card/border, inspired by the Contabilizei hero's stat row.
+   width/flex need !important — content_width:'full' on the PHP side
+   already strips the boxed 100%-width default, but Elementor's own
+   container rule (same specificity, declared after this one) still wins
+   without it, same fix as .sc-services-grid elsewhere. */
+.sc-hero-stat {
+	width: auto !important;
+	flex: 0 0 auto !important;
+	padding: 0 26px;
+	border-left: 2px solid var(--sc-line);
+}
+
+.sc-hero-stat:first-child {
+	padding-left: 0;
+	border-left: none;
+}
+
+.sc-hero-stat-number,
+.sc-hero-stat-number p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 25px;
+	line-height: 1.1;
+	color: var(--sc-navy-900);
+	margin: 0;
+}
+
+.sc-hero-stat-label,
+.sc-hero-stat-label p {
+	color: var(--sc-slate-600);
+	font-size: 12.5px;
+	line-height: 1.3;
+	margin: 4px 0 0;
+}
+
+@media (max-width: 767px) {
+	.sc-hero-stat {
+		padding: 0 18px;
+	}
+	.sc-hero-stat-number,
+	.sc-hero-stat-number p {
+		font-size: 21px;
+	}
+}
+
+/* Hero-only override of the shared .sc-col-2 50/50 split — the text side
+   gets more room than the photo side, instead of the even split every
+   other two-column section on the page uses. !important beats .sc-col-2's
+   own flex rule at equal specificity (declared earlier in this file).
+   calc() subtracts half the row's 54px column-gap from each side — two
+   plain percentages that don't leave room for the gap (58%+38%=96%, only
+   4% of slack) forced the row to wrap onto two lines instead of sitting
+   side by side, same fix as .sc-services-grid elsewhere. */
+.sc-hero-col-text {
+	flex: 1 1 calc(58% - 27px) !important;
+	position: relative;
+	top: -58px;
+}
+
+.sc-hero-col-photo {
+	flex: 1 1 calc(38% - 27px) !important;
+}
+
+@media (max-width: 1024px) {
+	.sc-hero-col-text,
+	.sc-hero-col-photo {
+		flex: 1 1 100% !important;
+	}
+	/* The upward nudge is a desktop-only side-by-side touch — once the
+	   columns stack, it would just shift the text oddly against the
+	   normal top-to-bottom flow. */
+	.sc-hero-col-text {
+		top: 0;
+	}
+}
+
+/* Stacks the logo mark and Roberta's portrait on top of each other — the
+   logo sits centred behind as a quiet brand backdrop, the portrait sits in
+   front of it in normal flow, both anchored to the same relative wrap. */
+.sc-hero-visual-wrap {
+	display: flex;
+	position: relative;
+}
+
+/* Soft radial glow behind Roberta — the spotlight-style light detail from
+   the client's reference image, adapted to the site's navy background
+   instead of the reference's blue. Sits behind both the logo and the
+   portrait (z-index:0), centred on the portrait rather than the
+   right-shifted logo. */
+.sc-hero-visual-wrap::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 460px;
+	height: 460px;
+	max-width: 160%;
+	/* Faint navy/accent wash — the white-on-navy glow this used to be would
+	   vanish (or wash out) against the hero's white background. Toned down
+	   three times on request — nearly imperceptible now. */
+	background: radial-gradient(circle, rgba(10, 17, 87, 0.009) 0%, rgba(51, 69, 155, 0.008) 35%, rgba(51, 69, 155, 0) 68%);
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* width:100% on the <img> needs a definite parent width to resolve against
+   — left absolute/auto, the wrapper shrink-wraps to the <img> tag's HTML
+   width/height attributes (a small WordPress-generated size meant for
+   layout-shift prevention) rather than the CSS max-width, silently capping
+   the logo at that tiny intrinsic size regardless of max-width. Giving the
+   wrapper an explicit width fixes what width:100% actually resolves against. */
+.sc-hero-logo-img {
+	position: absolute;
+	top: 50%;
+	left: 74%;
+	transform: translate(-50%, -50%);
+	width: 420px;
+	max-width: none;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.sc-hero-logo-img img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+
+.sc-hero-roberta-img {
+	position: relative;
+	top: -40px;
+	left: 54px;
+	z-index: 2;
+}
+
+.sc-hero-roberta-img img {
+	display: block;
+	width: auto;
+	/* A touch bigger on request — kept modest, and max-width:100% still
+	   caps her to her own (fixed-width) column, so this can't spill over
+	   and push the text column's layout. */
+	max-height: 560px;
+	max-width: 100%;
+	margin: 0 auto;
+	/* Toned down again on request — the previous offset/blur/opacity was
+	   reading as a visible dark halo/outline around her silhouette instead
+	   of a soft ground shadow. */
+	filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.16));
+}
+
+@media (max-width: 1024px) {
+	.sc-hero-title,
+	.sc-hero-title .elementor-heading-title {
+		font-size: 42px;
+	}
+	.sc-hero-logo-img {
+		width: 360px;
+	}
+	.sc-hero-roberta-img {
+		top: -20px;
+		left: 32px;
+	}
+	.sc-hero-roberta-img img {
+		max-height: 440px;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-hero-title,
+	.sc-hero-title .elementor-heading-title {
+		font-size: 33px;
+	}
+	.sc-hero-logo-img {
+		width: 260px;
+		/* left:74% (the desktop/tablet value) pushes the logo's right edge
+		   past the edge of this narrow viewport, getting clipped and making
+		   the whole Roberta+logo group read as shifted left instead of
+		   centred. Centring the logo here too keeps the group itself (both
+		   elements sharing the same centre) centred in the hero. */
+		left: 50%;
+	}
+	.sc-hero-roberta-img {
+		top: -14px;
+		left: 0;
+	}
+	.sc-hero-roberta-img img {
+		max-height: 340px;
+	}
+}
+
+/* ---- steps section photo (Como funciona) — Roberta + white glow --------
+   Same portrait as the hero, no logo mark behind her this time — a plain
+   white radial glow, since this section sits on navy instead of white. */
+.sc-steps-visual-wrap {
+	position: relative;
+	display: flex;
+	min-height: 660px;
+}
+
+.sc-steps-visual-wrap::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 680px;
+	height: 680px;
+	max-width: 160%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0) 70%);
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* Organic accent blob peeking from behind the photo — an irregular
+   border-radius instead of the plain circle above, so the section reads
+   as more than a flat rectangle + radial glow. Clipped to the section by
+   .sc-hero's own overflow:hidden, so it's safe to let it sit partway
+   outside the photo wrap. */
+.sc-steps-visual-wrap::after {
+	content: '';
+	position: absolute;
+	top: 4%;
+	right: 2%;
+	width: 230px;
+	height: 230px;
+	max-width: 45%;
+	border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+	background: var(--sc-accent-500);
+	opacity: 0.16;
+	transform: rotate(-6deg);
+	z-index: 0;
+	pointer-events: none;
+}
+
+.sc-steps-person-img {
+	position: relative;
+	z-index: 1;
+}
+
+.sc-steps-person-img img {
+	display: block;
+	width: auto;
+	max-height: 660px;
+	max-width: 100%;
+	margin: 0 auto;
+	filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45));
+}
+
+/* Light-background variant (Serviços' "Como trabalhamos", the one other
+   section reusing this photo treatment) — the white radial glow above
+   would simply vanish against a white section, and the hero's own photo
+   shadow needed toning down twice before on a white background for the
+   same reason (it read as a dark halo), so this drops the glow entirely
+   and reuses the hero's already-tuned soft shadow instead of guessing a
+   new value. */
+.sc-steps-visual-wrap--on-light::before {
+	content: none;
+}
+
+.sc-steps-visual-wrap--on-light::after {
+	background: var(--sc-accent-600);
+	opacity: 0.1;
+}
+
+.sc-steps-visual-wrap--on-light .sc-steps-person-img img {
+	filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.16));
+}
+
+@media (max-width: 1024px) {
+	.sc-steps-visual-wrap {
+		min-height: 530px;
+	}
+	.sc-steps-visual-wrap::before {
+		width: 620px;
+		height: 620px;
+	}
+	.sc-steps-visual-wrap::after {
+		width: 180px;
+		height: 180px;
+	}
+	.sc-steps-person-img img {
+		max-height: 530px;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-steps-visual-wrap {
+		min-height: 420px;
+	}
+	.sc-steps-visual-wrap::before {
+		width: 480px;
+		height: 480px;
+	}
+	.sc-steps-visual-wrap::after {
+		width: 130px;
+		height: 130px;
+	}
+	.sc-steps-person-img img {
+		max-height: 420px;
+	}
+}
+
+/* Serviços' "O que está sempre incluso" reuses the same portrait styling
+   as Home's "3 passos" photo (.sc-steps-visual-wrap/.sc-steps-person-img),
+   sized up a bit more here specifically — scoped to .sc-incluso-dark so
+   Home's photo stays at its own size. */
+.sc-incluso-dark .sc-steps-visual-wrap {
+	min-height: 730px;
+}
+
+.sc-incluso-dark .sc-steps-visual-wrap::before {
+	width: 750px;
+	height: 750px;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0) 70%);
+}
+
+.sc-incluso-dark .sc-steps-person-img img {
+	max-height: 730px;
+}
+
+@media (max-width: 1024px) {
+	.sc-incluso-dark .sc-steps-visual-wrap {
+		min-height: 580px;
+	}
+	.sc-incluso-dark .sc-steps-visual-wrap::before {
+		width: 660px;
+		height: 660px;
+	}
+	.sc-incluso-dark .sc-steps-person-img img {
+		max-height: 580px;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-incluso-dark .sc-steps-visual-wrap {
+		min-height: 460px;
+	}
+	.sc-incluso-dark .sc-steps-visual-wrap::before {
+		width: 530px;
+		height: 530px;
+	}
+	.sc-incluso-dark .sc-steps-person-img img {
+		max-height: 460px;
+	}
+}
+
+/* ---- content photos ------------------------------------------------------
+   Real editorial photography cropped from the client's approved reference
+   (see _build/process-content-photos.php). */
+
+.sc-photo-frame {
+	border-radius: var(--sc-radius-lg);
+	overflow: hidden;
+	box-shadow: var(--sc-shadow-card);
+}
+
+/* ---- photo placeholders ---------------------------------------------------
+   Empty reserved space standing in for the two photos of people — the
+   current crops come from the client's reference PDF mockup, not real
+   photos of the team. No fill, no border, no icon: just the footprint held
+   open so the layout doesn't jump once a real photo drops in. */
+
+.sc-img-placeholder.sc-photo-frame {
+	min-height: 360px;
+	box-shadow: none;
+}
+
+.sc-img-placeholder.sc-photo-frame.sc-photo-frame--steps {
+	min-height: 420px;
+}
+
+/* Three-across office photos (Sobre: A equipe) — shorter than the full
+   360px intro-photo default so three side by side read as landscape
+   shots, not three tall portraits squeezed into a narrow column. */
+.sc-img-placeholder.sc-photo-frame.sc-office-photo {
+	min-height: 220px;
+}
+
+@media (max-width: 767px) {
+	.sc-img-placeholder.sc-photo-frame,
+	.sc-img-placeholder.sc-photo-frame.sc-photo-frame--steps {
+		min-height: 260px;
+	}
+	.sc-img-placeholder.sc-photo-frame.sc-office-photo {
+		min-height: 220px;
+	}
+}
+
+/* Visible variant — same empty footprint, but with a soft tint, dashed
+   border and label so the reserved spot actually reads as "a photo goes
+   here" instead of looking like unexplained blank space. Opt-in via an
+   extra class, so the site's other (deliberately invisible) placeholders
+   are unaffected. */
+.sc-img-placeholder--visible {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--sc-mist-100);
+	border: 1.5px dashed var(--sc-line);
+}
+
+.sc-img-placeholder--visible::after {
+	content: 'Foto em breve';
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 12.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	/* Was slate-400 (~3.3:1 at this size — below AA's 4.5:1 for small
+	   text). slate-600 reads clearly while staying visually quiet. */
+	color: var(--sc-slate-600);
+}
+
+/* ---- Instagram feed placeholder (Blog page) -------------------------------
+   Smash Balloon's own [instagram-feed] shortcode renders an admin-only
+   error div when no account is connected yet, which it hides from every
+   other visitor — leaving a silently empty block under this section's own
+   header. build-blog.php checks for that at build time and swaps in this
+   placeholder instead, same "coming soon" voice as the photo placeholders,
+   styled for this section's dark background rather than the light mist
+   fill those use. */
+.sc-instagram-placeholder {
+	border: 1.5px dashed rgba(255, 255, 255, 0.28);
+	border-radius: var(--sc-radius-lg);
+	padding: 48px 24px;
+	text-align: center;
+}
+
+.sc-instagram-placeholder-icon .elementor-icon,
+.sc-instagram-placeholder-icon .elementor-icon svg {
+	color: rgba(255, 255, 255, 0.55) !important;
+	fill: rgba(255, 255, 255, 0.55) !important;
+	font-size: 34px !important;
+}
+
+.sc-instagram-placeholder-title,
+.sc-instagram-placeholder-title p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	letter-spacing: 0.03em;
+	color: #fff;
+	margin: 6px 0 0;
+}
+
+.sc-instagram-placeholder-desc {
+	color: rgba(255, 255, 255, 0.68);
+	font-size: 14.5px;
+	max-width: 380px;
+}
+
+.sc-photo-frame img {
+	display: block;
+	width: 100%;
+	height: 360px;
+	object-fit: cover;
+}
+
+.sc-photo-frame.sc-photo-frame--steps img {
+	height: 420px;
+}
+
+@media (max-width: 767px) {
+	.sc-photo-frame img,
+	.sc-photo-frame.sc-photo-frame--steps img {
+		height: 260px;
+	}
+}
+
+/* ---- "perdendo dinheiro" panel ------------------------------------------- */
+
+.sc-pain-title,
+.sc-pain-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 40px;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--sc-navy-900);
+}
+
+/* A quiet divider list, not three separate bordered cards — borrowed from
+   fordoctor.com.br's checklist rows, which lean on a thin rule between
+   items instead of boxing each one individually. Shared with Serviços'
+   "O que está incluso" checklist (service_bullet() in build-servicos.php),
+   so this stays the plain-list look; the Home "Seu contador só manda
+   guias?" section uses the separate .sc-pain-bullet-card look below. */
+.sc-pain-bullet {
+	padding: 14px 2px;
+	border-bottom: 1px solid var(--sc-line);
+}
+
+.sc-pain-bullet:first-child {
+	padding-top: 2px;
+}
+
+.sc-pain-bullet:last-child {
+	border-bottom: none;
+	padding-bottom: 2px;
+}
+
+/* Three side-by-side cards — used only by the Home "Seu contador só manda
+   guias?" section. Reuses .sc-col-3's responsive stacking (full width
+   below 640px) so the row collapses the same way the other card grids on
+   the page already do. Flat (no shadow/hover lift), unlike
+   .sc-solution-card — these sit directly under the heading, not in their
+   own distinct card grid, so a quieter flat outline reads better here. */
+.sc-pain-bullet-card {
+	background: #fff;
+	border: 1px solid var(--sc-line);
+	border-radius: var(--sc-radius);
+	padding: 26px 20px;
+	text-align: center;
+}
+
+.sc-pain-icon-card .elementor-icon,
+.sc-pain-icon-card .elementor-icon svg {
+	color: var(--sc-accent-600) !important;
+	fill: var(--sc-accent-600) !important;
+	font-size: 30px !important;
+}
+
+.sc-pain-bullet-text {
+	color: var(--sc-ink);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/* Serviços' "O que está sempre incluso" — same navy gradient as
+   .sc-cta-banner/.sc-contact-info-tile, applied directly to a full section
+   instead of a card. */
+.sc-incluso-dark,
+.sc-instagram-dark {
+	background: linear-gradient(135deg, var(--sc-navy-900) 0%, var(--sc-navy-800) 100%);
+}
+
+.sc-on-dark .sc-pain-bullet {
+	border-bottom-color: var(--sc-line-dark);
+}
+
+.sc-on-dark .sc-pain-bullet-text {
+	color: #fff;
+}
+
+.sc-on-dark .sc-pain-icon .elementor-icon,
+.sc-on-dark .sc-pain-icon .elementor-icon svg {
+	color: #fff !important;
+	fill: #fff !important;
+}
+
+/* ---- segment photo cards (Serviços: "Para quem atendemos" > Segmentos) ---
+   4-up grid of reserved photo tiles with the segment name as a bottom-left
+   label over a navy gradient — ready to take real photos later without any
+   markup change, just a background-image swap. */
+.sc-segments-photo-grid {
+	justify-content: flex-start;
+}
+
+/* flex-basis/width need !important — Elementor's own container rules
+   (same specificity, declared after this in the generated CSS) otherwise
+   win and every card falls back to full-row width (see .sc-services-grid
+   for the same fix on the Nossos Serviços grid). flex-grow:0 — a plain
+   "flex:1 1" grow value let the last row's 2 leftover cards (6 items in a
+   4-up grid) stretch to fill the row instead of staying the same width as
+   the 4 above them; 0 keeps every card the same fixed width regardless of
+   how many land in the final row. The label below is positioned
+   absolutely rather than via flex alignment, since this container's
+   actual flex-direction is Elementor's default column, not row —
+   align-items there affects the horizontal axis, not vertical. */
+.sc-segment-photo-card {
+	position: relative;
+	flex: 0 1 calc(25% - 15px) !important;
+	width: auto !important;
+	min-width: 220px;
+	min-height: 200px;
+	border-radius: var(--sc-radius);
+	background: linear-gradient(155deg, var(--sc-mist-100) 0%, var(--sc-line) 100%);
+	overflow: hidden;
+}
+
+.sc-segment-photo-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(10, 17, 87, 0.85) 0%, rgba(10, 17, 87, 0) 70%);
+	pointer-events: none;
+}
+
+.sc-segment-photo-label {
+	position: absolute !important;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1;
+}
+
+.sc-segment-photo-label p {
+	color: #fff;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 16.5px;
+	line-height: 1.3;
+	margin: 0;
+	padding: 18px;
+}
+
+@media (max-width: 1024px) {
+	.sc-segment-photo-card {
+		flex: 0 1 calc(50% - 10px) !important;
+	}
+}
+
+@media (max-width: 560px) {
+	.sc-segment-photo-card {
+		flex: 0 1 100% !important;
+	}
+}
+
+.sc-pain-icon .elementor-icon,
+.sc-pain-icon .elementor-icon svg {
+	color: var(--sc-accent-600) !important;
+	fill: var(--sc-accent-600) !important;
+	font-size: 26px !important;
+}
+
+/* Same size as .sc-section-subtitle(-center) — this was 15.5px, visibly
+   smaller than every other section's intro paragraph, which read as
+   inconsistent/thin next to them (Sobre nós, Dores, and the standalone
+   Sobre page all use this class). */
+.sc-pain-subtext {
+	color: var(--sc-slate-600);
+	font-size: 17px;
+	line-height: 1.7;
+}
+
+/* ---- mission/vision/values + services-grid cards (Sobre, Serviços) ------- */
+
+.sc-mvv-title,
+.sc-mvv-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	color: var(--sc-navy-900);
+}
+
+.sc-mvv-desc {
+	color: var(--sc-slate-600);
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+/* ---- Missão/Visão/Valores tabs (Sobre page) -------------------------------
+   Click a label on the left, its text shows beside it — see main.js for
+   the click handling. */
+/* Vertical tab list pinned to the left, content panel filling the
+   remaining width to its right — brought back on request after a stint
+   as centered horizontal tabs (see git history); the panel's own
+   text-align now follows that same left alignment instead of centering,
+   since it sits in a side column, not the page's own center. */
+.sc-mvv-tabs {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 56px;
+}
+
+.sc-mvv-tab-list {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 220px;
+	gap: 4px;
+}
+
+.sc-mvv-tab,
+.sc-mvv-tab:hover,
+.sc-mvv-tab:focus {
+	background: transparent;
+}
+
+.sc-mvv-tab {
+	display: block;
+	width: 100%;
+	text-align: left;
+	border: 0;
+	border-left: 3px solid transparent;
+	padding: 10px 0 10px 18px;
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 600;
+	font-size: 18px;
+	/* Was --sc-line (#e2e5ee) — a border color, not a text color, reused
+	   here by mistake: against white it measured ~1.3:1 contrast, close to
+	   invisible. slate-600 is the same token already used for every other
+	   muted-but-readable label on the site. */
+	color: var(--sc-slate-600);
+	cursor: pointer;
+	outline: none;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hello Elementor's own reset.css gives every plain <button> a hot-pink
+   background on :hover/:focus (rgb(204,51,102) — a generic placeholder
+   colour nothing on this site had triggered before, since every other
+   button here is an Elementor .elementor-button with its own styling).
+   The background:transparent rule above, at equal specificity but
+   declared later in this file, wins and keeps these tabs background-free. */
+.sc-mvv-tab:hover {
+	/* Darker on hover, not lighter — the previous slate-400 made an
+	   inactive tab fade further away exactly when the visitor was
+	   reaching for it; moving toward navy previews the is-active state
+	   it's about to become. */
+	color: var(--sc-navy-900);
+	border-left-color: var(--sc-line);
+}
+
+.sc-mvv-tab:focus-visible {
+	outline: 2px solid var(--sc-accent-600);
+	outline-offset: -2px;
+	border-radius: 4px;
+}
+
+.sc-mvv-tab.is-active {
+	font-weight: 800;
+	color: var(--sc-navy-900);
+	border-left-color: var(--sc-accent-600);
+}
+
+.sc-mvv-tab.is-active:hover {
+	color: var(--sc-navy-900);
+}
+
+.sc-mvv-panels {
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 560px;
+}
+
+.sc-mvv-panel {
+	display: none;
+	text-align: left;
+}
+
+.sc-mvv-panel.is-active {
+	display: block;
+	animation: sc-mvv-panel-in 0.25s ease;
+}
+
+@keyframes sc-mvv-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.sc-mvv-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--sc-accent-100);
+	color: var(--sc-accent-600);
+	font-size: 20px;
+	margin: 0 0 16px;
+}
+
+/* Elementor's inlined icon SVGs carry no fill attribute of their own
+   (confirmed in the rendered markup) — every other icon on the site gets
+   its color from a rule exactly like this one scoped to its own wrapper
+   class, not from any site-wide default. */
+.sc-mvv-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.sc-mvv-panel-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 20px;
+	color: var(--sc-navy-900);
+	margin: 0 0 12px;
+}
+
+.sc-mvv-panel-desc {
+	color: var(--sc-slate-600);
+	font-size: 16px;
+	line-height: 1.7;
+	margin: 0;
+}
+
+/* A fixed-width sidebar list stops working once the section narrows
+   enough that it and the panel beside it can no longer both sit
+   comfortably — stacks the tab row on top (wrapping, left-aligned) with
+   the panel filling the full width below it instead. */
+@media (max-width: 767px) {
+	.sc-mvv-tabs {
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.sc-mvv-tab-list {
+		flex: 1 1 100%;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 20px;
+	}
+
+	.sc-mvv-tab {
+		width: auto;
+		padding: 6px 0;
+		border-left: 0;
+		border-bottom: 2px solid transparent;
+	}
+
+	.sc-mvv-tab:hover {
+		border-left-color: transparent;
+		border-bottom-color: var(--sc-line);
+	}
+
+	.sc-mvv-tab.is-active {
+		border-left-color: transparent;
+		border-bottom-color: var(--sc-accent-600);
+	}
+
+	.sc-mvv-panels {
+		max-width: none;
+	}
+
+	.sc-mvv-panel {
+		text-align: center;
+	}
+
+	.sc-mvv-icon {
+		margin: 0 auto 16px;
+	}
+}
+
+/* ---- person cards (Sobre: sócios, equipe) --------------------------------- */
+
+.sc-person-photo {
+	aspect-ratio: 1 / 1;
+	border-radius: var(--sc-radius);
+}
+
+.sc-person-name,
+.sc-person-name p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 16px;
+	color: var(--sc-navy-900);
+	margin: 0;
+}
+
+.sc-person-role,
+.sc-person-role p {
+	color: var(--sc-slate-600);
+	font-size: 14px;
+	line-height: 1.5;
+	margin: 0;
+}
+
+/* Pending name/role (see person_card()'s $pending param) — same muted,
+   clearly-provisional voice as "Foto em breve" instead of a bracketed
+   template field. */
+.sc-person-name--pending,
+.sc-person-name--pending p {
+	color: var(--sc-slate-600);
+	font-style: italic;
+	font-weight: 600;
+}
+
+.sc-person-role--pending,
+.sc-person-role--pending p {
+	color: var(--sc-slate-400);
+}
+
+/* ---- stat tiles (Sobre: números do escritório) ---------------------------- */
+
+.sc-stat-icon .elementor-icon,
+.sc-stat-icon .elementor-icon svg {
+	color: var(--sc-accent-500) !important;
+	fill: var(--sc-accent-500) !important;
+	font-size: 58px !important;
+}
+
+.sc-stat-number,
+.sc-stat-number p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 40px;
+	line-height: 1;
+	color: #fff;
+	margin: 0;
+}
+
+.sc-stat-label {
+	color: rgba(255, 255, 255, 0.76);
+	font-size: 14px;
+	text-align: center;
+}
+
+@media (max-width: 767px) {
+	.sc-pain-title,
+	.sc-pain-title .elementor-heading-title {
+		font-size: 29px;
+	}
+}
+
+/* ---- comparison table ------------------------------------------------
+   Real two-column comparison table (brand column solid navy, status-quo
+   column solid mist, thin gaps between rows) — matches the reference
+   comparison-table format the client sent, in place of the earlier
+   stacked-cards layout. The table wrapper's own background shows through
+   the 3px row gaps as the seam between rows. */
+
+.sc-compare-table {
+	background: var(--sc-line);
+	border-radius: var(--sc-radius-lg);
+	overflow: hidden;
+	box-shadow: var(--sc-shadow-card);
+}
+
+.sc-compare-cell {
+	text-align: center;
+}
+
+.sc-compare-cell--brand {
+	background: var(--sc-navy-800);
+}
+
+.sc-compare-cell--other {
+	background: var(--sc-mist-50);
+}
+
+.sc-compare-header .sc-compare-cell--brand {
+	background: var(--sc-navy-950);
+}
+
+.sc-compare-header .sc-compare-cell--other {
+	background: var(--sc-accent-100);
+}
+
+.sc-compare-header-logo img {
+	height: 30px;
+	width: auto;
+	margin: 0 auto;
+}
+
+.sc-compare-header-text,
+.sc-compare-header-text p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--sc-navy-900);
+	margin: 0;
+}
+
+.sc-compare-cell-text,
+.sc-compare-cell-text p {
+	font-size: 15.5px;
+	line-height: 1.5;
+	margin: 0;
+}
+
+.sc-compare-cell--brand .sc-compare-cell-text,
+.sc-compare-cell--brand .sc-compare-cell-text p {
+	color: rgba(255, 255, 255, 0.94);
+}
+
+.sc-compare-cell--brand .sc-compare-cell-text strong {
+	color: #fff;
+}
+
+.sc-compare-cell--other .sc-compare-cell-text,
+.sc-compare-cell--other .sc-compare-cell-text p {
+	color: var(--sc-slate-600);
+}
+
+/* The one spot on the site a plain saturated red is the right color — it's
+   literally the "this is the weak point" marker the client's own reference
+   uses, not a decorative accent, so it stays off the navy/accent palette
+   on purpose. */
+.sc-compare-cell--other .sc-compare-cell-text strong {
+	color: var(--sc-red);
+}
+
+/* ---- "Diferenciais" photo + checklist (Sobre page only) -------------------
+   Photo card reuses the same single rounded-bulge-corner shape as the
+   contact-form photo elsewhere on the site (no second accent shape behind
+   it here — the reference this was adapted from has just one plain
+   card). White matting on the wrap itself (padding, not a separate
+   pseudo-element) — needed once this section's own background went dark
+   navy, so the photo still reads as sitting in a white card instead of
+   floating directly on the navy fill. */
+.sc-dif-photo-wrap {
+	width: 100%;
+	max-width: 420px;
+	position: relative;
+	background: #fff;
+	padding: 14px;
+	border-radius: 20px 20px 120px 20px;
+	box-shadow: var(--sc-shadow-card);
+}
+
+.sc-dif-photo-img img {
+	display: block;
+	width: 100%;
+	height: 440px;
+	object-fit: cover;
+	object-position: top;
+	border-radius: 14px 14px 108px 14px;
+}
+
+@media (max-width: 767px) {
+	.sc-dif-photo-wrap {
+		max-width: 320px;
+		padding: 10px;
+	}
+
+	.sc-dif-photo-img img {
+		height: 340px;
+		border-radius: 12px 12px 80px 12px;
+	}
+}
+
+.sc-dif-check-card {
+	background: #fff;
+	border-radius: var(--sc-radius-lg);
+	box-shadow: var(--sc-shadow-card);
+	padding: 22px 26px;
+}
+
+.sc-dif-check-icon .elementor-icon,
+.sc-dif-check-icon .elementor-icon svg {
+	color: var(--sc-accent-600) !important;
+	fill: var(--sc-accent-600) !important;
+	font-size: 22px !important;
+}
+
+.sc-dif-check-text,
+.sc-dif-check-text p {
+	color: var(--sc-navy-900);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin: 0;
+}
+
+.sc-dif-check-text strong {
+	color: var(--sc-accent-600);
+}
+
+/* ---- bullet list (Serviços: "Para quem atendemos" > Portes) -------------- */
+
+.sc-bullet-list-left ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	gap: 10px 28px;
+}
+
+.sc-bullet-list-left li {
+	position: relative;
+	padding-left: 20px;
+	color: var(--sc-navy-900);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.sc-bullet-list-left li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 9px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--sc-accent-600);
+}
+
+/* ---- Nossos Serviços (Home + Serviços) — 2-column grid of tinted cards,
+   icon-in-a-white-badge inline with the title, description below (client's
+   reference screenshot: lavender cards/white icon badges — recolored here
+   to the site's own navy/accent palette instead of copying their purple). */
+
+.sc-services-grid .sc-service-item {
+	flex: 1 1 calc(50% - 16px) !important;
+	min-width: 280px;
+	background: var(--sc-accent-100);
+	border-radius: 20px;
+	padding: 32px !important;
+}
+
+@media (max-width: 640px) {
+	.sc-services-grid .sc-service-item {
+		flex: 1 1 100% !important;
+	}
+}
+
+.sc-service-icon-badge {
+	width: 48px !important;
+	height: 48px;
+	min-height: 48px !important;
+	flex: 0 0 48px !important;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 2px 6px rgba(10, 17, 87, 0.08);
+}
+
+.sc-service-icon-badge .elementor-icon,
+.sc-service-icon-badge .elementor-icon svg {
+	color: var(--sc-accent-600) !important;
+	fill: var(--sc-accent-600) !important;
+	font-size: 22px !important;
+}
+
+.sc-service-item-title,
+.sc-service-item-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	color: var(--sc-navy-900);
+	margin: 0;
+}
+
+.sc-service-item-desc,
+.sc-service-item-desc p {
+	color: var(--sc-slate-600);
+	font-size: 15px;
+	line-height: 1.65;
+	margin: 0;
+}
+
+/* ---- Sob medida para o seu setor (Home segment carousel) --------------- */
+
+.sc-seg-carousel {
+	position: relative;
+}
+
+.sc-seg-viewport {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.sc-seg-viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.sc-seg-track {
+	display: flex;
+	gap: 20px;
+}
+
+.sc-seg-slide {
+	position: relative;
+	flex: 0 0 calc(25% - 15px);
+	min-width: 260px;
+	height: 360px;
+	border-radius: var(--sc-radius);
+	background-size: cover;
+	background-position: center;
+	scroll-snap-align: start;
+	overflow: hidden;
+}
+
+.sc-seg-slide::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(10, 17, 87, 0.88) 0%, rgba(10, 17, 87, 0.18) 48%, rgba(10, 17, 87, 0) 68%);
+}
+
+.sc-seg-slide-label {
+	position: absolute;
+	left: 20px;
+	right: 20px;
+	bottom: 18px;
+	z-index: 1;
+	color: #fff;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	line-height: 1.25;
+}
+
+/* Bare icon, no circle/pill behind it. */
+.sc-seg-arrow {
+	position: absolute;
+	top: 50%;
+	margin-top: -32px;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: none;
+	box-shadow: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--sc-accent-600);
+	font-size: 24px;
+	cursor: pointer;
+	z-index: 2;
+	outline: none;
+}
+
+/* background:none AND color redeclared on :hover/:focus — Hello Elementor's
+   reset.css gives every [type=button] both a hot-pink background-color:#c36
+   AND color:#fff on :hover/:focus, at the SAME specificity (0,2,0:
+   attribute + pseudo-class) as a single class + pseudo-class here, so
+   without redeclaring both the reset wins the tiebreak on each property the
+   base .sc-seg-arrow rule doesn't out-specify it on (see the identical fix
+   already in place for .sc-mvv-tab above) — color:#fff was the one still
+   missing, turning the icon white (near-invisible) on hover. */
+.sc-seg-arrow:hover,
+.sc-seg-arrow:focus {
+	background: none;
+	color: var(--sc-accent-600);
+}
+
+.sc-seg-arrow:focus-visible {
+	box-shadow: 0 0 0 3px rgba(51, 69, 155, 0.35);
+	border-radius: 50%;
+}
+
+.sc-seg-arrow--prev {
+	left: -52px;
+}
+
+.sc-seg-arrow--next {
+	right: -52px;
+}
+
+.sc-seg-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+.sc-seg-dot {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--sc-line);
+	cursor: pointer;
+}
+
+.sc-seg-dot.is-active {
+	width: 22px;
+	border-radius: 4px;
+	background: var(--sc-accent-600);
+}
+
+@media (max-width: 1024px) {
+	.sc-seg-slide {
+		flex: 0 0 calc(50% - 10px);
+	}
+
+	/* Narrower than desktop's 1180px boxed width, so the -52px desktop
+	   offset would push the arrow past the page edge here — pull it back
+	   in so it stays inside the viewport instead of getting clipped. */
+	.sc-seg-arrow--prev {
+		left: -8px;
+	}
+
+	.sc-seg-arrow--next {
+		right: -8px;
+	}
+}
+
+@media (max-width: 640px) {
+	.sc-seg-slide {
+		flex: 0 0 calc(85% - 10px);
+		height: 300px;
+	}
+
+	.sc-seg-arrow {
+		width: 50px;
+		height: 50px;
+		margin-top: -25px;
+	}
+
+	.sc-seg-arrow--prev {
+		left: 0;
+	}
+
+	.sc-seg-arrow--next {
+		right: 0;
+	}
+}
+
+/* ---- prova social (testimonial cards) ------------------------------------- */
+
+.sc-testimonial-card {
+	background: #fff;
+	border-radius: var(--sc-radius);
+	box-shadow: var(--sc-shadow-card);
+	padding: 28px;
+	position: relative;
+}
+
+/* Raw inline SVG (icon_svg_html()), not an Elementor Icon widget — no
+   .elementor-icon wrapper to key off, so this targets the svg directly;
+   fill:currentColor is needed too (Elementor's inlined icons carry no
+   fill of their own — see icon_svg_html()'s comment). */
+.sc-testimonial-quote-icon {
+	display: inline-flex;
+	font-size: 26px;
+	color: var(--sc-accent-100);
+}
+
+.sc-testimonial-quote-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.sc-testimonial-text,
+.sc-testimonial-text p {
+	color: var(--sc-ink);
+	font-size: 15px;
+	line-height: 1.65;
+	font-style: italic;
+	margin: 0;
+}
+
+.sc-testimonial-name,
+.sc-testimonial-name p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 14px;
+	color: var(--sc-navy-900);
+	margin: 6px 0 0;
+}
+
+/* Decorative background for "O que nossos clientes dizem" — a faint
+   dot-grid texture across the whole area, deliberately different
+   language than .sc-steps-visual-wrap's glow+blob above it in this same
+   navy section. */
+.sc-testimonials-bg {
+	position: relative;
+	background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.5px);
+	background-size: 22px 22px;
+}
+
+.sc-testimonials-bg > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* Carousel chrome (viewport/track/slide sizing) reuses segmentos_carousel()'s
+   generic .sc-seg-arrow/.sc-seg-dot look — only the scroll-snap plumbing
+   and per-slide width are specific to this carousel, sized for 3 cards
+   per view instead of segmentos_carousel()'s 4. */
+.sc-testi-carousel {
+	position: relative;
+}
+
+.sc-testi-viewport {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.sc-testi-viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.sc-testi-track {
+	display: flex;
+	gap: 20px;
+}
+
+.sc-testi-slide {
+	flex: 0 0 calc(33.333% - 13px);
+	min-width: 280px;
+	scroll-snap-align: start;
+}
+
+/* This carousel sits on a navy section (unlike segmentos_carousel(),
+   always used on a light background so far) — .sc-seg-arrow/.sc-seg-dot's
+   accent-600/line-gray colours are tuned for a light background and all
+   but disappear against navy. */
+.sc-on-dark .sc-seg-arrow {
+	color: var(--sc-accent-500);
+}
+
+.sc-on-dark .sc-seg-arrow:hover,
+.sc-on-dark .sc-seg-arrow:focus {
+	color: #fff;
+}
+
+.sc-on-dark .sc-seg-dot {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.sc-on-dark .sc-seg-dot.is-active {
+	background: #fff;
+}
+
+@media (max-width: 1024px) {
+	.sc-testi-slide {
+		flex: 0 0 calc(50% - 10px);
+	}
+}
+
+@media (max-width: 640px) {
+	.sc-testi-slide {
+		flex: 0 0 calc(85% - 10px);
+	}
+}
+
+/* ---- numbered steps ------------------------------------------------------ */
+
+/* Vertical connector from this step's badge down to the next step's badge
+   — applied per-item (via numbered_item()'s $extra_settings) to every step
+   except the last, so the line never extends past the final one. Sized
+   off the row's own rendered height (100%) rather than a hardcoded pixel
+   figure, so it still reaches the next badge correctly however many lines
+   the description wraps to. The line starts at y=17 (this badge's
+   centre) and must reach y = 100% (this row's bottom edge) + 22px (the
+   column's flex_gap to the next row) + 17px (the NEXT badge's own centre
+   offset within that row) — i.e. height = that target minus the 17px
+   already consumed by `top`, which cancels the first +17 and leaves
+   `calc(100% + 22px)`. A first pass here used `calc(100% + 5px)`, which
+   left the line a full badge-radius short of the next circle — looked
+   "close enough" zoomed out, but was a real, visible gap at normal
+   viewing size/zoom, confirmed by zooming into a screenshot pixel by
+   pixel. left offset verified against a screenshot: the row's own
+   unset-padding default 10px, plus half the 34px badge. */
+.sc-step-connector {
+	position: relative;
+}
+
+.sc-step-connector::after {
+	content: '';
+	position: absolute;
+	top: 17px;
+	left: 27px;
+	width: 2px;
+	height: calc(100% + 22px);
+	/* var(--sc-line) (#e2e5ee) is almost the same colour as this
+	   section's #f6f7fb background — technically present but essentially
+	   invisible on a real screen, not just a subtle divider. A darker
+	   neutral already used for muted icons/text elsewhere keeps the line
+	   quiet but actually visible. */
+	background: var(--sc-slate-400);
+}
+
+/* The slate-400 line reads fine on the light gray this section used to
+   sit on, but almost vanishes against navy — a translucent white line
+   keeps it visible without competing with the badges. */
+.sc-on-dark .sc-step-connector::after {
+	background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---- Trajetória — horizontal timeline (Sobre page only) ------------------
+   Standard CSS-only connected-steps trick for N equal flex columns: every
+   column but the first gets a ::before spanning from the PREVIOUS column's
+   horizontal centre (left:-50%) to THIS column's centre (width:100%),
+   vertically centred on the badge. No pixel math tied to column width — but
+   it depends on all 3 columns staying on one row (see the min-width
+   override below) all the way down to the 767px breakpoint where the line
+   itself is hidden and .sc-col-3's own mobile rule stacks them instead. */
+.sc-trajetoria-col {
+	position: relative;
+	text-align: center;
+	/* Overrides .sc-col-3's 260px min-width. That min-width made these 3
+	   columns wrap onto separate rows anywhere from ~768px to ~920px wide
+	   (half a maximized monitor is a common example) — a range ABOVE the
+	   767px breakpoint where the connecting-line ::before is hidden, so the
+	   line kept computing its position assuming a row it was no longer in,
+	   stretching out past the page edge. Letting columns shrink instead of
+	   wrapping keeps all 3 in one row for every width down to 767px. */
+	min-width: 0;
+}
+
+/* left/width extend by the row's own 24px column-gap (see the trajetoria
+   row() call) — plain -50%/100% is relative to this column's own box only,
+   which doesn't know about the gap between flex items, so the line fell
+   short of the previous badge's centre by exactly that gap, leaving a
+   visible break instead of running continuously behind every badge. */
+/* Insets each end by half the 40px badge (20px) plus a 10px gap, so the
+   line now stops short of every circle instead of running behind/through
+   it — kept as a true connecting line (not two separate stubs) by still
+   measuring off the previous column's centre, just trimmed 30px off each
+   end. z-index is no longer load-bearing here (the line never reaches the
+   badge now) but left in place as a harmless belt-and-braces. */
+.sc-trajetoria-col:not(:first-child)::before {
+	content: '';
+	position: absolute;
+	top: 20px;
+	left: calc(-50% + 6px);
+	width: calc(100% - 36px);
+	height: 3px;
+	background: var(--sc-slate-400);
+	border-radius: 2px;
+	z-index: 0;
+}
+
+.sc-trajetoria-badge {
+	position: relative;
+	z-index: 1;
+	width: 40px !important;
+	height: 40px;
+	min-height: 40px !important;
+	flex: 0 0 40px !important;
+	border-radius: 50%;
+	background: var(--sc-navy-900);
+	color: #fff;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 14px;
+}
+
+@media (max-width: 767px) {
+	.sc-trajetoria-col:not(:first-child)::before {
+		display: none;
+	}
+}
+
+/* Size lives here, not on the Elementor container: its width control is
+   emitted only inside the desktop media query, so on mobile the badge
+   would stretch to 100% and render as a long ellipse. */
+.sc-num-badge {
+	width: 34px !important;
+	height: 34px;
+	min-height: 34px !important;
+	flex: 0 0 34px !important;
+	/* Absolutely-positioned content (like .sc-step-connector's line below)
+	   paints above normal-flow siblings regardless of DOM order, even
+	   without an explicit z-index — this pulls the badge itself into the
+	   same stacking context so it layers on top of the line instead of
+	   the line crossing over the number. */
+	position: relative;
+	z-index: 1;
+	/* Nudges the circle up so its centre lines up with the title's text
+	   line instead of the row's flex-start top edge — the badge is taller
+	   than one line of text, so top-aligning the two left the circle
+	   sitting visibly lower than the title next to it. */
+	margin-top: -2px;
+	background: var(--sc-navy-900);
+	color: #fff;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 14px;
+	border-radius: 50%;
+}
+
+/* White circle, navy number — stands out from the section's navy
+   gradient instead of blending into it. */
+.sc-on-dark .sc-num-badge {
+	background: #fff;
+	color: var(--sc-navy-900);
+}
+
+/* Nudges the badge down onto the title's line — the shared -2px default
+   sat it visibly above the 17px title in this section. */
+#como-funciona .sc-num-badge {
+	margin-top: 8px;
+	font-size: 16px;
+	/* Manrope's variable font tops out at weight 800 (already set on
+	   .sc-num-badge above), so there's no heavier weight to switch to —
+	   this adds a thin stroke on top of the glyph so the number reads as
+	   chunkier/bolder here specifically, without affecting the same badge
+	   reused on Sobre's timeline. */
+	-webkit-text-stroke: 0.5px currentColor;
+	/* White badge + vivid accent number — same "white badge, accent-600
+	   glyph" pairing as .sc-service-icon-badge uses for the service card
+	   icons, so the new brand blue shows up here too instead of navy. */
+	color: var(--sc-accent-600);
+}
+
+.sc-numbered-label {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 12.5px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sc-accent-600);
+	margin: 0 0 2px;
+}
+
+.sc-numbered-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	color: var(--sc-navy-900);
+	font-size: 17px;
+}
+
+.sc-numbered-desc {
+	color: var(--sc-slate-600);
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+.sc-on-dark .sc-numbered-title {
+	color: #fff;
+}
+
+.sc-on-dark .sc-numbered-desc {
+	color: rgba(255, 255, 255, 0.76);
+}
+
+/* ---- "Como funciona" tabs (Home) ------------------------------------------
+   Two paths (existing business / opening a new one) through the same
+   3-step shape — only one panel shows at a time, matched to its tab by
+   position (see main.js's .sc-steps-tabs handler), not an id/data pair. */
+
+.sc-steps-tab-list {
+	margin-bottom: 4px;
+}
+
+.sc-steps-tab {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 600;
+	font-size: 14px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	border: 1.5px solid var(--sc-line-dark);
+	background: transparent;
+	color: rgba(255, 255, 255, 0.72);
+	cursor: pointer;
+	outline: none;
+	transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hello Elementor's own reset.css gives every plain <button> a hot-pink
+   background on :hover/:focus (same issue already worked around for
+   .sc-mvv-tab/.sc-seg-arrow elsewhere in this file) — background has to
+   be redeclared here too, not just border-color/color, or the reset's
+   button:hover rule wins that one property on specificity. */
+.sc-steps-tab:hover,
+.sc-steps-tab:focus {
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.5);
+	color: #fff;
+}
+
+.sc-steps-tab.is-active,
+.sc-steps-tab.is-active:hover,
+.sc-steps-tab.is-active:focus {
+	background: #fff;
+	border-color: #fff;
+	color: var(--sc-navy-900);
+}
+
+.sc-steps-tab:focus-visible {
+	outline: 2px solid var(--sc-accent-500);
+	outline-offset: 2px;
+}
+
+/* Both panels sit in the DOM at once (the hidden one keeps its own
+   sc-reveal state and layout instead of being inserted/removed on click);
+   only one is display:flex at a time. */
+.sc-steps-panel {
+	display: none;
+}
+
+.sc-steps-panel.is-active {
+	display: flex;
+}
+
+/* ---- FAQ ----------------------------------------------------------------- */
+
+/* White card wrapping the title + question list — pairs with the photo
+   the way the client's reference does; the section itself now carries a
+   tinted background (swapped from the "Conteúdos" section below it on
+   Home) so this card actually reads as a card against it. */
+.sc-faq-card {
+	background: #fff;
+	border-radius: var(--sc-radius-lg);
+	box-shadow: var(--sc-shadow-card);
+}
+
+@media (max-width: 767px) {
+	.sc-faq-card {
+		padding: 32px 24px !important;
+	}
+}
+
+/* Flat list, not individually-bordered cards — a thin divider between rows
+   (last row has none) instead of a box around each question, per the
+   client's reference layout. */
+
+.sc-faq.elementor-widget-accordion .elementor-accordion-item {
+	border: none !important;
+	border-bottom: 1px solid var(--sc-line) !important;
+	border-radius: 0 !important;
+	margin-bottom: 0;
+	overflow: visible;
+	background: transparent;
+	transition: border-color 0.2s ease;
+}
+
+.sc-faq.elementor-widget-accordion .elementor-accordion-item:last-child {
+	border-bottom: none !important;
+}
+
+.sc-faq.elementor-widget-accordion .elementor-accordion-item:hover {
+	border-color: var(--sc-navy-900) !important;
+}
+
+.sc-faq .elementor-tab-title {
+	font-family: 'Manrope', sans-serif !important;
+	font-weight: 700 !important;
+	font-size: 16.5px !important;
+	color: var(--sc-navy-900) !important;
+	padding: 20px 0 !important;
+}
+
+/* The question text itself is a nested <a class="elementor-accordion-title">
+   inside .elementor-tab-title (confirmed in the rendered markup, not
+   guessed) — Elementor's own link styling sets that anchor's color
+   straight from its accent-color variable (#93a5de here, ~2.4:1 on
+   white), which an inherited color on the wrapper above can't beat: any
+   element with its own explicit color rule wins over an inherited one
+   regardless of specificity. Needed its own rule to actually land navy. */
+.sc-faq .elementor-tab-title .elementor-accordion-title {
+	color: var(--sc-navy-900) !important;
+}
+
+.sc-faq .elementor-tab-title .elementor-accordion-icon {
+	color: var(--sc-accent-600) !important;
+}
+
+.sc-faq .elementor-tab-content {
+	color: var(--sc-slate-600) !important;
+	font-size: 15px !important;
+	line-height: 1.75 !important;
+	padding: 0 0 20px !important;
+	border-top: none !important;
+}
+
+/* Photo side of the two-column FAQ layout — taller than the default
+   .sc-photo-frame since it runs the full height of a 5-row question list
+   next to it, not a short intro blurb. Shared by the real background-image
+   div (faq_section()'s normal case) and the dashed placeholder fallback
+   (.sc-img-placeholder variant) if that ever has no photo to show. */
+.sc-photo-frame.sc-faq-photo {
+	min-height: 520px;
+	background-size: cover;
+	background-position: center 20%;
+}
+
+/* The card is taller than the photo on purpose now (align:center, not
+   stretch, on the row above) — client's reference has the white card
+   overflowing above/below the shorter photo. The card is fully rounded,
+   but the photo's right side (facing the card) stays square — only its
+   outer (left) corners are rounded. */
+.sc-faq-photo {
+	border-radius: var(--sc-radius-lg) 0 0 var(--sc-radius-lg);
+}
+
+.sc-faq-card {
+	border-radius: var(--sc-radius-lg);
+}
+
+@media (max-width: 860px) {
+	.sc-faq-photo {
+		border-radius: var(--sc-radius-lg);
+	}
+}
+
+/* Question card wider than the photo (client's reference: ~60/40, not an
+   even 50/50 split) — overrides .sc-col-2's equal flex-grow on each side
+   specifically for this pairing. min-width gated (not just a bare
+   override) so it doesn't out-specificity .sc-col-2's own 860px stacking
+   rule below and leave the two columns squeezed side by side on mobile. */
+@media (min-width: 861px) {
+	.sc-faq-photo-col.sc-col-2 {
+		flex: 2 1 0 !important;
+	}
+
+	.sc-faq-card.sc-col-2 {
+		flex: 3 1 0 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-photo-frame.sc-faq-photo {
+		min-height: 280px;
+	}
+}
+
+/* ---- blog teaser cards (mockup, no real posts yet) ------------------------ */
+
+.sc-blog-card {
+	background: #fff;
+	border: 1px solid var(--sc-line);
+	border-radius: var(--sc-radius);
+	overflow: hidden;
+}
+
+.sc-blog-card .sc-img-placeholder {
+	min-height: 160px;
+}
+
+.sc-blog-card-photo img {
+	display: block;
+	width: 100%;
+	height: 160px;
+	object-fit: cover;
+}
+
+.sc-blog-card-category {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sc-accent-600);
+}
+
+.sc-blog-card-title,
+.sc-blog-card-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	line-height: 1.3;
+	color: var(--sc-navy-900);
+}
+
+.sc-blog-card-excerpt {
+	color: var(--sc-slate-600);
+	font-size: 14.5px;
+	line-height: 1.6;
+}
+
+.sc-blog-filter {
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-bottom: 36px;
+}
+
+.sc-blog-search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 280px;
+	height: 42px;
+	padding: 0 20px;
+	background: #fff;
+	border: 1px solid var(--sc-line);
+	border-radius: 999px;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-blog-search:focus-within {
+	border-color: var(--sc-accent-600);
+	box-shadow: 0 0 0 3px var(--sc-accent-100);
+}
+
+.sc-blog-search svg {
+	flex: 0 0 auto;
+	color: var(--sc-slate-400);
+}
+
+.sc-blog-search input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	font-family: 'Inter', sans-serif;
+	font-size: 15px;
+	color: var(--sc-navy-900);
+}
+
+/* Single dropdown select instead of one chip per category — picking a
+   category collapses to one control instead of a row of buttons. The
+   <select> itself is the visible pill (sized to its own content, like any
+   native select); the chevron is a separate SVG absolutely positioned
+   over its reserved right-side padding — the standard way to add a custom
+   icon to a select without losing native keyboard/dropdown behaviour. */
+.sc-blog-select-wrap {
+	position: relative;
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.sc-blog-select {
+	appearance: none;
+	height: 42px;
+	padding: 0 38px 0 18px;
+	background: #fff;
+	border: 1px solid var(--sc-line);
+	border-radius: 999px;
+	box-sizing: border-box;
+	font-family: 'Manrope', sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--sc-navy-900);
+	cursor: pointer;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-blog-select:focus {
+	outline: none;
+	border-color: var(--sc-accent-600);
+	box-shadow: 0 0 0 3px var(--sc-accent-100);
+}
+
+.sc-blog-select-arrow {
+	position: absolute;
+	top: 50%;
+	right: 16px;
+	transform: translateY(-50%);
+	color: var(--sc-slate-400);
+	pointer-events: none;
+}
+
+.sc-blog-empty {
+	flex-basis: 100%;
+	margin: 12px 0 0;
+	text-align: left;
+	color: var(--sc-slate-600);
+}
+
+/* Belt-and-suspenders: the PHP side already sets this container's own
+   padding setting to 0 (overriding Elementor's 10px container default), and
+   that's confirmed correct in the compiled per-post CSS — but forcing it
+   again here, directly, in a file with its own independent cache-busting
+   (custom.css is versioned by filemtime, not tied to Elementor's own CSS
+   regeneration/caching pipeline), means the grid stays flush with the
+   search bar above it even if that other pipeline ever serves something
+   stale. */
+.sc-blog-grid {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+.sc-blog-grid .sc-blog-card {
+	flex: 1 1 calc(33.333% - 16px) !important;
+	min-width: 0;
+}
+
+.sc-blog-card .elementor-widget-button {
+	text-align: right;
+}
+
+.sc-blog-card .sc-btn .elementor-button {
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--sc-accent-600) !important;
+	font-size: 14px !important;
+}
+
+.sc-blog-card .sc-btn .elementor-button:hover {
+	background: transparent !important;
+	color: var(--sc-navy-900) !important;
+	transform: none;
+	box-shadow: none !important;
+	text-decoration: underline;
+}
+
+.sc-blog-card .sc-btn .elementor-button-icon {
+	font-size: 11px !important;
+}
+
+.sc-blog-card .sc-btn .elementor-button-icon svg,
+.sc-blog-card .sc-btn .elementor-button-icon i {
+	width: 11px !important;
+	height: 11px !important;
+	color: var(--sc-accent-600) !important;
+	fill: var(--sc-accent-600) !important;
+}
+
+.sc-blog-card .sc-btn .elementor-button:hover .elementor-button-icon svg,
+.sc-blog-card .sc-btn .elementor-button:hover .elementor-button-icon i {
+	color: var(--sc-navy-900) !important;
+	fill: var(--sc-navy-900) !important;
+}
+
+@media (max-width: 900px) {
+	.sc-blog-grid .sc-blog-card {
+		flex: 1 1 calc(50% - 12px) !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.sc-blog-grid .sc-blog-card {
+		flex: 1 1 100% !important;
+	}
+}
+
+/* ---- closing CTA banner (Geoma's boxed dark card) ------------------------ */
+
+.sc-cta-banner {
+	background: linear-gradient(135deg, var(--sc-navy-900) 0%, var(--sc-navy-800) 100%);
+	border-radius: var(--sc-radius-lg);
+	padding: 44px 48px;
+	box-shadow: var(--sc-shadow-card);
+	position: relative;
+	overflow: hidden;
+}
+
+.sc-cta-banner-title,
+.sc-cta-banner-title .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 28px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: #fff;
+}
+
+.sc-cta-banner-text {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 15.5px;
+	line-height: 1.65;
+}
+
+.sc-cta-banner-buttons {
+	width: auto !important;
+	flex-basis: auto !important;
+	flex-grow: 0 !important;
+	flex-shrink: 0 !important;
+}
+
+@media (max-width: 767px) {
+	.sc-cta-banner {
+		padding: 32px 24px;
+	}
+	.sc-cta-banner-title,
+	.sc-cta-banner-title .elementor-heading-title {
+		font-size: 23px;
+	}
+}
+
+/* Mobile/tablet: the two buttons were staying side by side at their
+   natural content width — .sc-cta-banner-buttons' flex-shrink:0 above
+   (needed on desktop so the button row keeps its own size instead of
+   being squeezed by the title column) stopped it from shrinking to fit
+   once the row ran out of horizontal space here, so the second button
+   spilled out past the card's own rounded edge instead of wrapping.
+   Stacking both buttons full-width is also just a cleaner mobile/tablet
+   layout than two half-cut-off pills. */
+@media (max-width: 1024px) {
+	.sc-cta-banner-buttons {
+		width: 100% !important;
+		flex-basis: 100% !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+	}
+	.sc-cta-banner-buttons .sc-btn {
+		width: 100%;
+	}
+	.sc-cta-banner-buttons .sc-btn .elementor-button {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* ---- contact form ---------------------------------------------------------
+   On Home this is just the form on the section's own white background —
+   no cards beside it. The standalone Contato page adds the individual
+   .sc-contact-info-tile cards beside it (see $with_info_card on
+   contact_section()). */
+
+.sc-contact-form-panel {
+	background: #ffffff;
+}
+
+/* Contato page only — the form reads as a floating white card against
+   the section's own tint (set on contact_section() when $with_info_card),
+   the same tinted-section/white-card pairing faq_section() already
+   uses, instead of sitting flush on the same white as everything else
+   the way Home's simpler single-column form still does. */
+.sc-contact-form-panel--card {
+	border-radius: var(--sc-radius-lg);
+	box-shadow: var(--sc-shadow-card);
+	padding: 44px !important;
+}
+
+@media (max-width: 767px) {
+	.sc-contact-form-panel--card {
+		padding: 32px 24px !important;
+	}
+}
+
+.sc-form-card-eyebrow {
+	margin-bottom: 6px;
+}
+
+.sc-form-card-title {
+	color: var(--sc-navy-900);
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 25px;
+	letter-spacing: -0.01em;
+}
+
+/* Bigger here specifically — this heading doubles as the whole left
+   panel's headline on Contato (closer to the reference's hero-ish
+   weight), not just a small label above the form the way it reads on
+   Home's plain single-column layout. */
+.sc-contact-side-panel .sc-form-card-title {
+	font-size: 37px;
+}
+
+.sc-form-card-subtitle {
+	color: var(--sc-slate-600);
+	font-size: 15.5px;
+}
+
+.sc-contact-side-panel .sc-form-card-subtitle {
+	font-size: 17.5px;
+	line-height: 1.6;
+	max-width: 440px;
+}
+
+@media (max-width: 767px) {
+	.sc-contact-side-panel .sc-form-card-title {
+		font-size: 30px;
+	}
+}
+
+/* ---- contact side panel photo (Home's contact-form section) ---------------
+   Mostly-square card with a big rounded bulge only at the bottom-right
+   corner, same shape as the client's reference, now with a Soares-navy
+   card of the same shape behind it, peeking out past the white one's
+   bottom-right edge. Photo is a plain cover-fit crop, flush with (not
+   inset from) the white card's own edges — no overflow effect. */
+.sc-contact-photo-wrap {
+	width: 100%;
+	max-width: 270px;
+	margin: auto auto 56px;
+	position: relative;
+}
+
+/* back card — Soares navy, slightly larger/offset so it peeks out past
+   the white card's bottom-right corner. */
+.sc-contact-photo-wrap::before {
+	content: '';
+	position: absolute;
+	top: 10%;
+	right: -8%;
+	bottom: -8%;
+	left: 10%;
+	background: var(--sc-navy-900);
+	border-radius: 20px 20px 110px 20px;
+	z-index: 0;
+}
+
+.sc-contact-photo-wrap::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	border-radius: 20px 20px 110px 20px;
+	box-shadow: 0 18px 36px rgba(10, 17, 87, 0.14);
+	z-index: 1;
+}
+
+.sc-contact-photo-img {
+	position: relative;
+	width: 100%;
+	z-index: 2;
+}
+
+.sc-contact-photo-img img {
+	display: block;
+	width: 100%;
+	height: 290px;
+	object-fit: cover;
+	object-position: top;
+	border-radius: 20px 20px 110px 20px;
+}
+
+@media (max-width: 767px) {
+	.sc-contact-photo-wrap {
+		max-width: 215px;
+	}
+
+	.sc-contact-photo-img img {
+		height: 230px;
+		border-radius: 16px 16px 85px 16px;
+	}
+
+	.sc-contact-photo-wrap::after,
+	.sc-contact-photo-wrap::before {
+		border-radius: 16px 16px 85px 16px;
+	}
+}
+
+.sc-form-terms-note {
+	margin-top: 14px;
+}
+
+.sc-form-terms-note p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--sc-slate-400);
+	text-align: center;
+}
+
+.sc-form-terms-note a {
+	color: var(--sc-accent-600);
+}
+
+.sc-form-terms-note a:hover {
+	color: var(--sc-accent-700);
+}
+
+/* ---- contact info tiles (Contato page only) -------------------------------
+   Navy fill, matching .sc-cta-banner's dark blocks elsewhere on the site —
+   icon and text both go white so they read against the fill. */
+
+.sc-contact-info-tile {
+	background: linear-gradient(135deg, var(--sc-navy-900) 0%, var(--sc-navy-800) 100%);
+	border: 1px solid var(--sc-navy-900);
+	border-radius: var(--sc-radius);
+}
+
+.sc-contact-info-icon {
+	display: flex;
+	align-items: center;
+}
+
+.sc-contact-info-icon .elementor-icon {
+	display: flex;
+	align-items: center;
+}
+
+.sc-contact-info-icon .elementor-icon,
+.sc-contact-info-icon .elementor-icon svg {
+	color: #fff !important;
+	fill: #fff !important;
+	font-size: 23px !important;
+}
+
+.sc-contact-info-text,
+.sc-contact-info-text p {
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.sc-contact-info-text a {
+	color: inherit;
+}
+
+.sc-contact-info-text a:hover {
+	color: var(--sc-accent-300, #9aa6e8);
+}
+
+/* ---- office maps (Contato page only) --------------------------------------- */
+
+.sc-map-city,
+.sc-map-city .elementor-heading-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	color: var(--sc-navy-900);
+}
+
+.sc-map-embed {
+	box-shadow: var(--sc-shadow-card);
+}
+
+.sc-map-embed iframe {
+	display: block;
+	width: 100%;
+}
+
+.sc-contact-form-panel .elementor-field-group {
+	margin-bottom: 18px !important;
+}
+
+/* Bold navy label directly above a flat, clearly-tinted field — no border.
+   The client's reference form (a real site already using this exact
+   pattern) shows a borderless mist-grey fill reading perfectly fine as
+   "fillable" on its own, as long as the fill itself has enough contrast
+   against the white card behind it — the earlier borderless version read
+   as weak because its fill was near-white, not because it lacked a border. */
+.sc-contact-form-panel .elementor-field-label {
+	color: var(--sc-navy-900) !important;
+	font-family: 'Manrope', sans-serif !important;
+	font-weight: 700 !important;
+	font-size: 15px !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	margin-bottom: 9px !important;
+}
+
+.sc-contact-form-panel .elementor-field {
+	border: none !important;
+	border-radius: 10px !important;
+	background: var(--sc-mist-100) !important;
+	box-shadow: none !important;
+	padding: 16px 18px !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 16px !important;
+	color: var(--sc-navy-900) !important;
+	transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-contact-form-panel .elementor-field::placeholder {
+	/* Was slate-400 (~2.9:1 on this field's mist-100 background — below
+	   AA's 4.5:1). slate-600 clears it while staying visually secondary
+	   to the navy value the visitor actually types. */
+	color: var(--sc-slate-600) !important;
+}
+
+.sc-contact-form-panel .elementor-field:hover {
+	background: var(--sc-line) !important;
+}
+
+.sc-contact-form-panel .elementor-field:focus {
+	outline: none !important;
+	background: #ffffff !important;
+	box-shadow: 0 0 0 3px var(--sc-accent-100) !important;
+}
+
+/* The select fields (Cidade/serviço/segmento) wrap the real <select> in
+   its own .elementor-select-wrapper div, which is what the generic
+   .elementor-field rule above actually fills/tints — the nested <select>
+   itself still needs its own browser-default border/background cleared
+   so it doesn't show through as a second, differently-styled box inside
+   the already-tinted wrapper. */
+.sc-contact-form-panel .elementor-select-wrapper select {
+	width: 100%;
+	border: none !important;
+	background: transparent !important;
+	-webkit-appearance: none;
+	appearance: none;
+	cursor: pointer;
+	/* The wrapper div already carries the 16px/18px padding every text
+	   field gets (from the generic .elementor-field rule above) — this
+	   select's own native padding/size (Elementor's "sm" field size,
+	   5px 20px 5px 14px by default) stacked on top of that, so the field
+	   read shorter/off compared to the plain text inputs beside it.
+	   Zeroing it out here leaves the wrapper's padding as the only
+	   spacing, matching every other field exactly. */
+	padding: 0 !important;
+	height: auto !important;
+	/* Elementor's own "sm" select size also sets min-height:40px on the
+	   <select> itself — taller than a plain text input's single text
+	   line (~22px), so even with height:auto/padding:0 above, this one
+	   field still rendered visibly taller than Nome/E-mail/Empresa.
+	   Zeroing it lets the line-height below be the only thing sizing it. */
+	min-height: 0 !important;
+	line-height: 1.4 !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 16px !important;
+	color: var(--sc-navy-900) !important;
+}
+
+.sc-contact-form-panel .elementor-field-textual.elementor-size-md {
+	height: auto !important;
+}
+
+.sc-contact-form-panel .elementor-button {
+	background: var(--sc-navy-900) !important;
+	color: #ffffff !important;
+	font-family: 'Manrope', sans-serif !important;
+	font-weight: 700 !important;
+	font-size: 16.5px !important;
+	border-radius: 999px !important;
+	padding: 16px 44px !important;
+	width: auto !important;
+	flex-basis: auto !important;
+	flex-grow: 0 !important;
+	flex-shrink: 0 !important;
+	display: flex !important;
+	justify-content: center !important;
+	transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-contact-form-panel .elementor-button:hover {
+	background: var(--sc-accent-700) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 14px 28px -12px rgba(10, 17, 87, 0.35);
+}
+
+.sc-contact-form-panel .elementor-field-type-submit {
+	margin-top: 6px;
+	justify-content: center !important;
+}
+
+/* Full-width pill on Contato's card specifically — matches the
+   reference's big button; Home's simpler centered auto-width button
+   (the bare .elementor-button rule above) stays as it was. */
+.sc-contact-form-panel--card .elementor-button {
+	width: 100% !important;
+	flex-grow: 1 !important;
+}
+
+/* ---- footer -------------------------------------------------------------- */
+
+.sc-footer {
+	background: var(--sc-navy-950);
+	color: rgba(255, 255, 255, 0.65);
+}
+
+.sc-footer a {
+	color: rgba(255, 255, 255, 0.65);
+	transition: color 0.2s ease;
+}
+
+.sc-footer a:hover {
+	color: #ffffff;
+}
+
+/* Four columns: brand block is wider, the three link columns share the
+   rest — the same split both reference footers use. */
+.sc-foot-col {
+	flex: 1 1 0 !important;
+	min-width: 180px;
+}
+
+.sc-foot-col--brand {
+	flex: 1.6 1 0 !important;
+	min-width: 260px;
+}
+
+/* Wider than the other two link columns — three full street addresses
+   were wrapping to 3 lines each in that narrower shared width. */
+.sc-foot-col--locais {
+	flex: 1.7 1 0 !important;
+	min-width: 260px;
+}
+
+@media (max-width: 900px) {
+	.sc-foot-col {
+		flex: 1 1 44% !important;
+	}
+	.sc-foot-col--brand {
+		flex: 1 1 100% !important;
+	}
+}
+
+@media (max-width: 560px) {
+	.sc-foot-col,
+	.sc-foot-col--brand {
+		flex: 1 1 100% !important;
+	}
+}
+
+.sc-footer p,
+.sc-footer div {
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+.sc-footer-logo img {
+	height: 58px;
+	width: auto;
+	max-width: none;
+}
+
+.sc-footer-desc p {
+	/* Was 0.6 (~4.45:1 on this dark background — just under AA's 4.5:1).
+	   0.76 matches the opacity already used for muted text on every other
+	   dark section (.sc-section-subtitle etc.), so this just brings the
+	   footer in line with that existing convention. */
+	color: rgba(255, 255, 255, 0.76);
+	font-size: 16px;
+	line-height: 1.75;
+	max-width: 340px;
+	margin: 0;
+}
+
+.sc-footer-heading p {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 14.5px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #fff;
+	margin: 0;
+}
+
+.sc-footer-link p {
+	margin: 0;
+}
+
+.sc-footer-line p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.sc-footer-office-city p {
+	font-weight: 700;
+	color: #fff;
+}
+
+.sc-footer-office-address p {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+/* Elementor's "boxed" content width is really two nested boxes: this outer
+   element stays full width, and only its .e-con-inner child gets the
+   max-width + centering. A border on the outer element (as it was) spans
+   the full viewport instead of stopping where the boxed content does. */
+.sc-footer-bottom {
+	font-size: 12.5px;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.sc-footer-bottom > .e-con-inner {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sc-footer-bottom p {
+	font-size: 12.5px;
+	margin: 0;
+}
+
+.sc-footer-icon .elementor-icon,
+.sc-footer-icon .elementor-icon svg {
+	color: var(--sc-accent-500) !important;
+	fill: var(--sc-accent-500) !important;
+	font-size: 15.5px !important;
+}
+
+/* Nudge the icon down onto the text's optical baseline. */
+.sc-footer-icon {
+	margin-top: 3px;
+}
+
+/* Match the copyright text right next to it (.sc-footer-bottom's 0.45
+   opacity) instead of the brighter 0.65 every other footer link uses —
+   these two shouldn't stand out more than the copyright line they sit
+   beside. */
+.sc-footer-privacy a {
+	font-size: 12.5px;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+/* Plain gap between the two legal links now — the middle-dot glyph the
+   span used to hold has been dropped from the markup. */
+.sc-footer-sep {
+	display: inline-block;
+	margin: 0 10px;
+}
+
+/* Circular social buttons on a translucent disc, each hovering to its own
+   brand colour — the Versátil pattern. */
+.sc-social-icon {
+	/* Same reason as .sc-num-badge: pin the size in CSS so it survives the
+	   mobile breakpoint. */
+	width: 40px !important;
+	height: 40px;
+	min-height: 40px !important;
+	flex: 0 0 40px !important;
+	padding: 0 !important;
+	border-radius: 50%;
+	background: var(--sc-navy-700);
+	color: #fff;
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sc-social-icon .elementor-icon,
+.sc-social-icon .elementor-icon svg {
+	color: #fff !important;
+	fill: #fff !important;
+	font-size: 16px !important;
+}
+
+/* The link lives on the icon widget, so .elementor-icon is the <a> itself —
+   but Elementor's own wrapper divs around it (.elementor-widget-icon,
+   .elementor-icon-wrapper) hug the 16px glyph instead of filling the 40px
+   circle, so only that small centre square showed a pointer cursor. Stretch
+   the whole chain to fill the circle so the entire button is the hover/click
+   target, not just its middle. */
+.sc-social-icon .elementor-widget-icon,
+.sc-social-icon .elementor-icon-wrapper,
+.sc-social-icon .elementor-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+}
+
+.sc-social-icon--ig:hover {
+	background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.sc-social-icon--fb:hover {
+	background: #1877f2;
+}
+
+.sc-social-icon--li:hover {
+	background: #0a66c2;
+}
+
+.sc-social-icon--yt:hover {
+	background: #ff0000;
+}
+
+.sc-social-icon--wa:hover {
+	background: #25d366;
+}
+
+/* ---- WhatsApp floating button (injected via functions.php) --------------- */
+
+.sc-wa-float {
+	position: fixed;
+	right: 32px;
+	bottom: 32px;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #25d366;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 10px 26px -8px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0, 0, 0, 0.18);
+	z-index: 300;
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sc-wa-float:hover,
+.sc-wa-float:focus {
+	background: #25d366;
+	color: #fff;
+	transform: scale(1.1);
+}
+
+.sc-wa-float:active {
+	transform: scale(0.95);
+}
+
+.sc-wa-float svg {
+	position: relative;
+	z-index: 2;
+	width: 32px;
+	height: 32px;
+}
+
+/* Unread badge — white ring, like both reference sites. */
+.sc-wa-badge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ef4444;
+	border: 2px solid #fff;
+	z-index: 3;
+}
+
+/* Two expanding rings behind the disc. */
+.sc-wa-ring {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: #25d366;
+	opacity: 0.2;
+	z-index: 1;
+	animation: sc-wa-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.sc-wa-ring--delay {
+	opacity: 0.12;
+	animation-delay: 0.4s;
+}
+
+@keyframes sc-wa-ping {
+	0% {
+		transform: scale(1);
+		opacity: 0.25;
+	}
+	75%,
+	100% {
+		transform: scale(1.9);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-wa-ring {
+		animation: none;
+		opacity: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-wa-float {
+		right: 16px;
+		bottom: 16px;
+		width: 48px;
+		height: 48px;
+	}
+
+	.sc-wa-float svg {
+		width: 26px;
+		height: 26px;
+	}
+}
+
+/* The open mobile nav's own "Contato" item was sitting partly behind this
+   button's hit area (same bottom-right corner, overlapping z-index) —
+   hiding the float while the menu is open removes the collision instead
+   of trying to out-stack two things that both want that corner. Elementor
+   Pro's nav-menu widget toggles `elementor-active` on the toggle button
+   itself (confirmed in pro-elements/assets/js/nav-menu...bundle.js), not
+   on the dropdown panel, so :has() has to watch the button. */
+body:has(.elementor-menu-toggle.elementor-active) .sc-wa-float {
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+/* Shrinks and fades while the page is actively scrolling (main.js toggles
+   this on 'scroll', removing it ~180ms after the gesture stops) — a fixed
+   corner button will eventually sit on top of *something* scrolling past
+   it on every page, so this clears the collision in general instead of
+   padding individual sections away from one corner. */
+.sc-wa-float.is-scrolling {
+	opacity: 0.35;
+	transform: scale(0.82);
+}
+
+/* ---- legal pages (plain WordPress content, no builder) -------------------
+   Scoped to `body`, not a bare `.page`: WordPress's post_class() also puts
+   `page` on the <main> element, so `.page:not(.elementor-page)` matched the
+   builder-rendered home page too and clamped it to 820px. Only <body> gets
+   `elementor-page`, so anchoring there tells the two page types apart. */
+
+/* Same dark hero every Elementor page_banner() uses — .sc-hero/.sc-on-dark
+   supply the gradient background and white text colour, this just adds
+   the padding and boxed max-width that Elementor's own container settings
+   would normally provide.
+
+   Full-bleed override: Hello Elementor's own theme.css clamps .site-main
+   to max-width:1140px + side padding, but only for `body:not([class*=
+   elementor-page-])` — Elementor pages get an `elementor-page-{id}` body
+   class that opts them out, but these plain (non-Elementor) legal pages
+   never get that class, so without this their hero sat boxed inside that
+   1140px column instead of spanning the viewport like every other page's
+   hero. The calc() trick breaks it out of that constraint regardless of
+   the parent's own width/padding. */
+.sc-legal-hero {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+	padding: 76px 0;
+}
+
+.sc-legal-hero-inner {
+	/* .sc-page-hero is display:flex (for the vertical-centering fix), which
+	   makes this a flex item — without an explicit width it shrinks to fit
+	   its content (the button on .sc-post-hero) instead of filling the row,
+	   so text-align here had nothing to align *within*: the box itself was
+	   already only as wide as the button, landing it dead centre of the
+	   hero no matter what text-align said. */
+	width: 100%;
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 24px;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+	.sc-legal-hero {
+		padding: 48px 0;
+	}
+}
+
+/* ---- blog-post hero variant ----------------------------------------------
+   Just a "back to blog" link, left-aligned instead of the legal pages'
+   centered title — and a shorter box since there's no title to fill it.
+   Padding overrides .sc-legal-hero's own 76px/48px (shared with the legal
+   pages, which keep their taller hero) — a link doesn't need nearly as
+   much breathing room as a page title. */
+.sc-post-hero {
+	/* !important on both: .sc-page-hero's shared min-height:320px rule is
+	   declared later in this file (the vertical-centering fix block), so
+	   at equal specificity it would otherwise win over this override. */
+	min-height: 160px !important;
+	padding: 48px 0 !important;
+}
+
+.sc-post-hero .sc-legal-hero-inner {
+	text-align: left;
+}
+
+@media (max-width: 767px) {
+	.sc-post-hero {
+		min-height: 120px !important;
+		padding: 36px 0 !important;
+	}
+}
+
+/* Plain text link, not a pill button — the "back to blog" link is a quiet
+   navigation aid, not a call to action, so it shouldn't compete visually
+   with the real CTA at the end of the post. */
+.sc-post-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: rgba(255, 255, 255, 0.7);
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 14.5px;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.sc-post-back-link:hover {
+	color: #fff;
+}
+
+/* Title + date sit beside the share card (see .sc-post-header-row). The
+   share card is taken OUT of normal flow (position:absolute) rather than
+   laid out as a flex sibling: a flex row's height is set by its TALLEST
+   child, and the card (heading + text + 4 icons) is much taller than the
+   title+date block, which left a large empty gap between the date and the
+   article body below — the row's own height, not actual content, was
+   pushing the content start down. Absolute-positioning the card means the
+   row's height follows the title+date alone, and the card just overlays
+   the top-right corner instead. */
+.sc-post-header-wrap {
+	padding: 48px 0 16px;
+}
+
+.sc-post-header-inner {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.sc-post-header-row {
+	position: relative;
+}
+
+.sc-post-header-main {
+	max-width: calc(100% - 372px);
+}
+
+.sc-post-header-share {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 340px;
+}
+
+@media (max-width: 900px) {
+	.sc-post-header-main {
+		max-width: none;
+	}
+	.sc-post-header-share {
+		position: static;
+		width: 100%;
+		margin-top: 24px;
+	}
+}
+
+@media (max-width: 767px) {
+	.sc-post-header-wrap {
+		padding: 32px 0 12px;
+	}
+}
+
+.sc-post-title {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 36px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--sc-navy-900);
+	margin: 0 0 12px;
+}
+
+.sc-post-date {
+	color: var(--sc-slate-400);
+	font-size: 14px;
+	margin: 0;
+}
+
+@media (max-width: 767px) {
+	.sc-post-title {
+		font-size: 27px;
+		margin-bottom: 10px;
+	}
+}
+
+/* Generic pill button for plain (non-Elementor) templates — w_button()'s
+   colors are baked into Elementor's per-element generated CSS, which only
+   exists on Elementor-rendered pages, so plain HTML needs its own class
+   with the same visual variants instead of reusing .elementor-button. */
+.sc-btn-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 15px 30px;
+	border-radius: 999px;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	text-decoration: none;
+	border: 1.5px solid transparent;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sc-btn-pill--light {
+	background: #fff;
+	color: var(--sc-navy-900);
+}
+
+.sc-btn-pill--light:hover {
+	background: #e8ecf8;
+}
+
+.sc-btn-pill--outline-light {
+	background: transparent;
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+.sc-btn-pill--outline-light:hover {
+	background: #fff;
+	color: var(--sc-navy-900);
+	border-color: #fff;
+}
+
+/* ---- share card (template-parts/single.php, end of article) -------------- */
+.sc-share-card {
+	background: var(--sc-mist-100);
+	border-radius: var(--sc-radius-lg);
+	padding: 32px;
+}
+
+.sc-share-heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 18px;
+	color: var(--sc-navy-900);
+	margin: 0 0 12px;
+}
+
+.sc-share-heading svg {
+	color: var(--sc-accent-600);
+	flex: 0 0 auto;
+}
+
+.sc-share-text {
+	color: var(--sc-slate-600);
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 0 0 20px;
+}
+
+.sc-share-icons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.sc-share-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	color: #fff;
+	transition: transform 0.2s ease;
+}
+
+.sc-share-icon:hover {
+	transform: scale(1.12);
+}
+
+.sc-share-icon--fb {
+	background: #1877f2;
+}
+
+.sc-share-icon--x {
+	background: #000;
+}
+
+.sc-share-icon--li {
+	background: #0a66c2;
+}
+
+.sc-share-icon--wa {
+	background: #25d366;
+}
+
+@media (max-width: 767px) {
+	.sc-share-card {
+		padding: 24px;
+	}
+}
+
+/* ---- "Leia mais" related posts (template-parts/single.php) ---------------
+   Reuses .sc-blog-card/-photo/-category/-title/-excerpt as-is (those are
+   plain reusable classes already, not tied to Elementor element IDs) — only
+   the card's padding/link, which normally come from a nested Container and
+   an Elementor button widget, need their own plain-HTML equivalents here. */
+.sc-post-divider-wrap {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.sc-post-divider {
+	border: 0;
+	border-top: 1px solid var(--sc-line);
+	margin: 0;
+}
+
+.sc-related-wrap {
+	padding: 32px 0 80px;
+}
+
+.sc-related-inner {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.sc-related-heading {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 800;
+	font-size: 22px;
+	color: var(--sc-navy-900);
+	margin: 0 0 24px;
+}
+
+.sc-related-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.sc-related-grid .sc-blog-card {
+	flex: 1 1 calc(33.333% - 16px);
+	min-width: 0;
+	display: block;
+	text-decoration: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-related-grid .sc-blog-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--sc-shadow-hover);
+}
+
+.sc-blog-card-body {
+	padding: 22px 22px 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.sc-blog-card-link {
+	align-self: flex-end;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--sc-accent-600);
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.sc-blog-card:hover .sc-blog-card-link {
+	color: var(--sc-navy-900);
+	text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+	.sc-related-grid .sc-blog-card {
+		flex: 1 1 calc(50% - 12px);
+	}
+}
+
+@media (max-width: 640px) {
+	.sc-related-grid .sc-blog-card {
+		flex: 1 1 100%;
+	}
+	.sc-related-wrap {
+		padding: 0 0 48px;
+	}
+}
+
+/* ---- end-of-post CTA (template-parts/single.php) -------------------------
+   Reuses .sc-cta-banner's card look (background/radius/padding/shadow are
+   already on that class) but needs its own flex layout + copy column here
+   since those come from Elementor's per-element settings on every other
+   .sc-cta-banner usage, which plain HTML doesn't have. */
+.sc-post-cta-wrap {
+	padding: 80px 0 96px;
+}
+
+.sc-post-cta-inner {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.sc-cta-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px 32px;
+}
+
+.sc-cta-banner-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	flex: 1 1 0;
+	min-width: 280px;
+}
+
+@media (max-width: 767px) {
+	.sc-post-cta-wrap {
+		padding: 48px 0 64px;
+	}
+}
+
+/* Shared by every non-Home hero (page_banner() + the legal/blog-post
+   template override): a fixed minimum height with the title truly
+   centered — both axes — inside it, rather than just symmetric padding
+   around however tall the content happens to be. */
+/* !important on display/align-items: Elementor's own per-element generated
+   CSS (.elementor-element.elementor-element-{id}, two classes) is more
+   specific than this single class and would otherwise silently win,
+   resolving align-items back to its unset default (normal/stretch, not
+   center) regardless of this rule — confirmed by testing without
+   !important, which looked identical on screen to no centering at all. */
+/* Photo background for every secondary-page hero (Sobre, Serviços, Blog,
+   Contato, legal pages, blog posts) — Home keeps its own illustrated hero
+   (.sc-home-hero) and is untouched since it doesn't carry this class. The
+   navy gradient is kept as a translucent overlay on top of the photo so the
+   white title stays readable and the brand color still reads through,
+   rather than just dropping a plain photo behind it. Declared after
+   .sc-hero on purpose: same specificity, later rule wins the background. */
+.sc-page-hero {
+	background-image:
+		linear-gradient(135deg, rgba(8, 14, 69, 0.86) 0%, rgba(10, 17, 87, 0.82) 50%, rgba(13, 20, 74, 0.88) 100%),
+		url('../img/hero-bg.jpg');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.sc-page-hero {
+	display: flex !important;
+	align-items: center !important;
+	min-height: 320px;
+}
+
+/* align-items alone wasn't enough (measured ~51px offset even with
+   !important — some rule in the Elementor-generated chain for the inner
+   boxed container still wins on this axis). Auto margins on the flex
+   child itself don't depend on that cascade at all, so they're used as
+   the real fix; align-items above is left in place as a harmless belt
+   for browsers/paths where it does apply. */
+.sc-page-hero > .sc-page-hero-inner,
+.sc-page-hero > .sc-legal-hero-inner {
+	margin-top: auto !important;
+	margin-bottom: auto !important;
+}
+
+/* Scoped to titles inside a hero specifically, not every
+   .sc-section-title-center sitewide (FAQ, Pacote 360° etc. use that same
+   class outside a hero and must stay their normal size). */
+.sc-hero .sc-page-hero-title,
+.sc-hero .sc-page-hero-title .elementor-heading-title {
+	font-size: 56px;
+}
+
+@media (max-width: 767px) {
+	.sc-page-hero {
+		min-height: 220px;
+	}
+	.sc-hero .sc-page-hero-title,
+	.sc-hero .sc-page-hero-title .elementor-heading-title {
+		font-size: 36px;
+	}
+}
+
+body:not(.elementor-page) .page-content {
+	max-width: 820px;
+	margin: 0 auto;
+	padding: 64px 24px 96px;
+}
+
+/* Blog posts specifically read left-aligned instead of centered on the
+   page — only .sc-post-content (added by the single.php override just for
+   is_singular('post')) gets this; the legal pages keep the centered
+   article column above. Narrower max-width than the base 820px too: this
+   keeps the article text from running wider than the title column above
+   it (.sc-post-header-main), which would otherwise visually spill out
+   past the title and under the share card sitting next to it. */
+body:not(.elementor-page) .sc-post-content {
+	max-width: 760px;
+	margin-left: 0;
+	margin-right: auto;
+	/* .sc-post-header-wrap right above already supplies its own clearance
+	   now that the share card no longer inflates that block's height, so
+	   the base .page-content 64px top padding (meant for a lone page
+	   title) would just double up on space here. */
+	padding-top: 16px;
+}
+
+body:not(.elementor-page) .page-content h2 {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 21px;
+	color: var(--sc-navy-900);
+	margin: 36px 0 12px;
+}
+
+body:not(.elementor-page) .page-content p,
+body:not(.elementor-page) .page-content li {
+	color: var(--sc-slate-600);
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+body:not(.elementor-page) .page-content ul {
+	padding-left: 20px;
+	margin: 12px 0;
+}
+
+body:not(.elementor-page) .page-content li {
+	margin-bottom: 8px;
+}
+
+body:not(.elementor-page) .page-content a {
+	color: var(--sc-accent-600);
+	text-underline-offset: 2px;
+}
+
+.sc-legal-updated {
+	font-size: 13.5px !important;
+	color: var(--sc-slate-400) !important;
+	border-bottom: 1px solid var(--sc-line);
+	padding-bottom: 16px;
+	margin-bottom: 8px;
+}
+
+/* Category (left) + publish date (right) on one row, with the same
+   divider line the legal pages' "última atualização" line uses. */
+.sc-post-meta-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	border-bottom: 1px solid var(--sc-line);
+	padding-bottom: 16px;
+	margin: 0 0 8px;
+}
+
+.sc-post-category {
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 10.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sc-accent-600);
+	margin: 0;
+}
+
+.sc-post-meta-row .sc-post-date {
+	font-size: 12px;
+	color: var(--sc-slate-400);
+	margin: 0;
+	text-align: right;
+	white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+	body:not(.elementor-page) .page-content {
+		padding: 32px 20px 64px;
+	}
+}
+
+/* ---- scroll reveal ------------------------------------------------------- */
+
+/* expo-out — a confident deceleration with its ease-out concentrated right
+   at the end, instead of the plain linear `ease` every default reveal
+   animation ships with. Same curve for every variant below so the whole
+   site still feels like one system, just not the stock easing. */
+.sc-reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cards/tiles get a touch of scale added to the same rise, so a grid of
+   them doesn't read as identical copies of the plain text blocks' reveal —
+   small enough (3%) to feel like weight settling, not a bounce. */
+.sc-reveal.sc-pain-bullet-card,
+.sc-reveal.sc-service-item,
+.sc-reveal.sc-testimonial-card,
+.sc-reveal.sc-compare-row,
+.sc-reveal.sc-stat-tile,
+.sc-reveal.sc-blog-card {
+	transform: translateY(16px) scale(0.97);
+}
+
+.sc-reveal.sc-pain-bullet-card.is-visible,
+.sc-reveal.sc-service-item.is-visible,
+.sc-reveal.sc-testimonial-card.is-visible,
+.sc-reveal.sc-compare-row.is-visible,
+.sc-reveal.sc-stat-tile.is-visible,
+.sc-reveal.sc-blog-card.is-visible {
+	transform: translateY(0) scale(1);
+}
+
+.sc-reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Stagger — siblings in the same grid/row settle in sequence instead of
+   all popping in at once on the same intersection frame, which is what
+   made every section feel like a single flat "block" arriving together.
+   Scoped to each section's own id (already on the markup via section()),
+   so this needed no new classes anywhere. */
+#dores .sc-pain-bullet-card:nth-child(2),
+#nossos-servicos .sc-service-item:nth-child(2),
+#nossos-servicos .sc-service-item:nth-child(4),
+#todos-os-servicos .sc-service-item:nth-child(2),
+#todos-os-servicos .sc-service-item:nth-child(4),
+#diferenciais .sc-compare-row:nth-child(3),
+#numeros .sc-stat-tile:nth-child(2),
+#numeros .sc-stat-tile:nth-child(4),
+#como-funciona .sc-testimonial-card:nth-child(2),
+.sc-steps-list .sc-reveal:nth-child(2),
+.sc-segment-photo-card:nth-child(2),
+.sc-segment-photo-card:nth-child(4),
+.sc-blog-card:nth-child(2) {
+	transition-delay: 0.08s;
+}
+
+#nossos-servicos .sc-service-item:nth-child(3),
+#todos-os-servicos .sc-service-item:nth-child(3),
+#numeros .sc-stat-tile:nth-child(3),
+#como-funciona .sc-testimonial-card:nth-child(3),
+#diferenciais .sc-compare-row:nth-child(4),
+.sc-steps-list .sc-reveal:nth-child(3),
+.sc-segment-photo-card:nth-child(3),
+.sc-segment-photo-card:nth-child(5),
+.sc-blog-card:nth-child(3) {
+	transition-delay: 0.16s;
+}
+
+#diferenciais .sc-compare-row:nth-child(5) {
+	transition-delay: 0.24s;
+}
+
+.sc-segment-photo-card:nth-child(6) {
+	transition-delay: 0.24s;
+}
+
+#dores .sc-pain-bullet-card:nth-child(3),
+#nossos-servicos .sc-service-item:nth-child(5),
+#todos-os-servicos .sc-service-item:nth-child(5) {
+	transition-delay: 0.16s;
+}
+
+#nossos-servicos .sc-service-item:nth-child(6),
+#todos-os-servicos .sc-service-item:nth-child(6) {
+	transition-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
