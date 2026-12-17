@@ -1505,45 +1505,6 @@ a.sc-header-client-btn:hover {
 	}
 }
 
-/* ---- person cards (Sobre: sócios, equipe) --------------------------------- */
-
-.sc-person-photo {
-	aspect-ratio: 1 / 1;
-	border-radius: var(--sc-radius);
-}
-
-.sc-person-name,
-.sc-person-name p {
-	font-family: 'Manrope', sans-serif;
-	font-weight: 700;
-	font-size: 16px;
-	color: var(--sc-navy-900);
-	margin: 0;
-}
-
-.sc-person-role,
-.sc-person-role p {
-	color: var(--sc-slate-600);
-	font-size: 14px;
-	line-height: 1.5;
-	margin: 0;
-}
-
-/* Pending name/role (see person_card()'s $pending param) — same muted,
-   clearly-provisional voice as "Foto em breve" instead of a bracketed
-   template field. */
-.sc-person-name--pending,
-.sc-person-name--pending p {
-	color: var(--sc-slate-600);
-	font-style: italic;
-	font-weight: 600;
-}
-
-.sc-person-role--pending,
-.sc-person-role--pending p {
-	color: var(--sc-slate-400);
-}
-
 /* ---- stat tiles (Sobre: números do escritório) ---------------------------- */
 
 .sc-stat-icon .elementor-icon,
