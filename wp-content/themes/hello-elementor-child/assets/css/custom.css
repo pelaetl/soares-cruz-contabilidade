@@ -1621,18 +1621,17 @@ a.sc-header-client-btn:hover {
    Photo card reuses the same single rounded-bulge-corner shape as the
    contact-form photo elsewhere on the site (no second accent shape behind
    it here — the reference this was adapted from has just one plain
-   card). White matting on the wrap itself (padding, not a separate
-   pseudo-element) — needed once this section's own background went dark
-   navy, so the photo still reads as sitting in a white card instead of
-   floating directly on the navy fill. */
+   card). No padding on the wrap — the photo fills it edge to edge, with
+   the wrap's own background/shadow only showing through where object-fit
+   crops the image shorter than the frame. */
 .sc-dif-photo-wrap {
 	width: 100%;
 	max-width: 420px;
 	position: relative;
 	background: #fff;
-	padding: 14px;
 	border-radius: 20px 20px 120px 20px;
 	box-shadow: var(--sc-shadow-card);
+	overflow: hidden;
 }
 
 .sc-dif-photo-img img {
@@ -1641,18 +1640,15 @@ a.sc-header-client-btn:hover {
 	height: 440px;
 	object-fit: cover;
 	object-position: top;
-	border-radius: 14px 14px 108px 14px;
 }
 
 @media (max-width: 767px) {
 	.sc-dif-photo-wrap {
 		max-width: 320px;
-		padding: 10px;
 	}
 
 	.sc-dif-photo-img img {
 		height: 340px;
-		border-radius: 12px 12px 80px 12px;
 	}
 }
 
