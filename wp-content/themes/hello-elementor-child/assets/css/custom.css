@@ -1928,6 +1928,63 @@ a.sc-header-client-btn:hover {
 	}
 }
 
+/* ---- logos de clientes (Home "Algumas empresas que a gente já
+   impactou") — reuses .sc-seg-carousel's generic arrow/dot chrome (see
+   logos_carousel()). Each slide is a visible placeholder card (same
+   "coming soon" voice as .sc-img-placeholder--visible, via its own ::after
+   so the wording stays "Logo em breve" instead of "Foto em breve") rather
+   than an invented client name/logo. ------------------------------------ */
+
+.sc-logo-carousel {
+	position: relative;
+}
+
+.sc-logo-viewport {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.sc-logo-viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.sc-logo-track {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+}
+
+.sc-logo-slide {
+	flex: 0 0 200px;
+	height: 96px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--sc-mist-100);
+	border: 1.5px dashed var(--sc-line);
+	border-radius: var(--sc-radius);
+	scroll-snap-align: start;
+}
+
+.sc-logo-slide::after {
+	content: 'Logo em breve';
+	font-family: 'Manrope', sans-serif;
+	font-weight: 700;
+	font-size: 12.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sc-slate-600);
+}
+
+@media (max-width: 640px) {
+	.sc-logo-slide {
+		flex: 0 0 160px;
+		height: 80px;
+	}
+}
+
 /* ---- prova social (testimonial cards) ------------------------------------- */
 
 .sc-testimonial-card {
