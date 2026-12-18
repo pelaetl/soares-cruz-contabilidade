@@ -259,16 +259,6 @@ a {
 	color: rgba(255, 255, 255, 0.76);
 }
 
-/* Thin divider between "3 passos para virar cliente" and "Depoimentos"
-   (Home's "como-funciona" navy section) — sits inside a boxed() wrapper
-   so it matches the page's own content width instead of running edge to
-   edge of the viewport like a full-bleed rule would. */
-.sc-divider-on-dark {
-	border: none;
-	border-top: 1px solid rgba(255, 255, 255, 0.14);
-	margin: 0;
-}
-
 @media (max-width: 767px) {
 	.sc-section-title,
 	.sc-section-title .elementor-heading-title,
@@ -2152,128 +2142,6 @@ a.sc-header-client-btn:hover {
 	.sc-logo-slide {
 		flex: 0 0 160px;
 		height: 80px;
-	}
-}
-
-/* ---- prova social (testimonial cards) ------------------------------------- */
-
-.sc-testimonial-card {
-	background: #fff;
-	border-radius: var(--sc-radius);
-	box-shadow: var(--sc-shadow-card);
-	padding: 28px;
-	position: relative;
-}
-
-/* Raw inline SVG (icon_svg_html()), not an Elementor Icon widget — no
-   .elementor-icon wrapper to key off, so this targets the svg directly;
-   fill:currentColor is needed too (Elementor's inlined icons carry no
-   fill of their own — see icon_svg_html()'s comment). */
-.sc-testimonial-quote-icon {
-	display: inline-flex;
-	font-size: 26px;
-	color: var(--sc-accent-100);
-}
-
-.sc-testimonial-quote-icon svg {
-	width: 1em;
-	height: 1em;
-	fill: currentColor;
-}
-
-.sc-testimonial-text,
-.sc-testimonial-text p {
-	color: var(--sc-ink);
-	font-size: 15px;
-	line-height: 1.65;
-	font-style: italic;
-	margin: 0;
-}
-
-.sc-testimonial-name,
-.sc-testimonial-name p {
-	font-family: 'Manrope', sans-serif;
-	font-weight: 700;
-	font-size: 14px;
-	color: var(--sc-navy-900);
-	margin: 6px 0 0;
-}
-
-/* Decorative background for "O que nossos clientes dizem" — a faint
-   dot-grid texture across the whole area, deliberately different
-   language than .sc-steps-visual-wrap's glow+blob above it in this same
-   navy section. */
-.sc-testimonials-bg {
-	position: relative;
-	background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.5px);
-	background-size: 22px 22px;
-}
-
-.sc-testimonials-bg > * {
-	position: relative;
-	z-index: 1;
-}
-
-/* Carousel chrome (viewport/track/slide sizing) reuses segmentos_carousel()'s
-   generic .sc-seg-arrow/.sc-seg-dot look — only the scroll-snap plumbing
-   and per-slide width are specific to this carousel, sized for 3 cards
-   per view instead of segmentos_carousel()'s 4. */
-.sc-testi-carousel {
-	position: relative;
-}
-
-.sc-testi-viewport {
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
-	-ms-overflow-style: none;
-}
-
-.sc-testi-viewport::-webkit-scrollbar {
-	display: none;
-}
-
-.sc-testi-track {
-	display: flex;
-	gap: 20px;
-}
-
-.sc-testi-slide {
-	flex: 0 0 calc(33.333% - 13px);
-	min-width: 280px;
-	scroll-snap-align: start;
-}
-
-/* This carousel sits on a navy section (unlike segmentos_carousel(),
-   always used on a light background so far) — .sc-seg-arrow/.sc-seg-dot's
-   accent-600/line-gray colours are tuned for a light background and all
-   but disappear against navy. */
-.sc-on-dark .sc-seg-arrow {
-	color: var(--sc-accent-500);
-}
-
-.sc-on-dark .sc-seg-arrow:hover,
-.sc-on-dark .sc-seg-arrow:focus {
-	color: #fff;
-}
-
-.sc-on-dark .sc-seg-dot {
-	background: rgba(255, 255, 255, 0.3);
-}
-
-.sc-on-dark .sc-seg-dot.is-active {
-	background: #fff;
-}
-
-@media (max-width: 1024px) {
-	.sc-testi-slide {
-		flex: 0 0 calc(50% - 10px);
-	}
-}
-
-@media (max-width: 640px) {
-	.sc-testi-slide {
-		flex: 0 0 calc(85% - 10px);
 	}
 }
 
@@ -4181,7 +4049,6 @@ body:not(.elementor-page) .page-content a {
    small enough (3%) to feel like weight settling, not a bounce. */
 .sc-reveal.sc-pain-bullet-card,
 .sc-reveal.sc-service-item,
-.sc-reveal.sc-testimonial-card,
 .sc-reveal.sc-compare-row,
 .sc-reveal.sc-stat-tile,
 .sc-reveal.sc-blog-card {
@@ -4190,7 +4057,6 @@ body:not(.elementor-page) .page-content a {
 
 .sc-reveal.sc-pain-bullet-card.is-visible,
 .sc-reveal.sc-service-item.is-visible,
-.sc-reveal.sc-testimonial-card.is-visible,
 .sc-reveal.sc-compare-row.is-visible,
 .sc-reveal.sc-stat-tile.is-visible,
 .sc-reveal.sc-blog-card.is-visible {
@@ -4207,15 +4073,12 @@ body:not(.elementor-page) .page-content a {
    made every section feel like a single flat "block" arriving together.
    Scoped to each section's own id (already on the markup via section()),
    so this needed no new classes anywhere. */
-#dores .sc-pain-bullet-card:nth-child(2),
+#dores .sc-pain-alert-row:nth-child(2),
 #nossos-servicos .sc-service-item:nth-child(2),
 #nossos-servicos .sc-service-item:nth-child(4),
-#todos-os-servicos .sc-service-item:nth-child(2),
-#todos-os-servicos .sc-service-item:nth-child(4),
 #diferenciais .sc-compare-row:nth-child(3),
 #numeros .sc-stat-tile:nth-child(2),
 #numeros .sc-stat-tile:nth-child(4),
-#como-funciona .sc-testimonial-card:nth-child(2),
 .sc-steps-list .sc-reveal:nth-child(2),
 .sc-segment-photo-card:nth-child(2),
 .sc-segment-photo-card:nth-child(4),
@@ -4224,9 +4087,8 @@ body:not(.elementor-page) .page-content a {
 }
 
 #nossos-servicos .sc-service-item:nth-child(3),
-#todos-os-servicos .sc-service-item:nth-child(3),
 #numeros .sc-stat-tile:nth-child(3),
-#como-funciona .sc-testimonial-card:nth-child(3),
+#dores .sc-pain-alert-row:nth-child(3),
 #diferenciais .sc-compare-row:nth-child(4),
 .sc-steps-list .sc-reveal:nth-child(3),
 .sc-segment-photo-card:nth-child(3),
@@ -4243,14 +4105,11 @@ body:not(.elementor-page) .page-content a {
 	transition-delay: 0.24s;
 }
 
-#dores .sc-pain-bullet-card:nth-child(3),
-#nossos-servicos .sc-service-item:nth-child(5),
-#todos-os-servicos .sc-service-item:nth-child(5) {
+#nossos-servicos .sc-service-item:nth-child(5) {
 	transition-delay: 0.16s;
 }
 
-#nossos-servicos .sc-service-item:nth-child(6),
-#todos-os-servicos .sc-service-item:nth-child(6) {
+#nossos-servicos .sc-service-item:nth-child(6) {
 	transition-delay: 0.24s;
 }
 
