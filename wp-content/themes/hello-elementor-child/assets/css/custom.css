@@ -1929,31 +1929,50 @@ a.sc-header-client-btn:hover {
 }
 
 /* ---- logos de clientes (Home "Algumas empresas que a gente já
-   impactou") — reuses .sc-seg-carousel's generic arrow/dot chrome (see
-   logos_carousel()). Each slide is a visible placeholder card (same
-   "coming soon" voice as .sc-img-placeholder--visible, via its own ::after
-   so the wording stays "Logo em breve" instead of "Foto em breve") rather
-   than an invented client name/logo. ------------------------------------ */
+   impactou") — continuous, no-pause auto-scroll marquee (see
+   logos_carousel()'s own comment for why the slide list is duplicated).
+   Edge mask fades the strip to transparent at both sides instead of
+   cutting slides off with a hard edge. Each slide is a visible
+   placeholder card (same "coming soon" voice as
+   .sc-img-placeholder--visible, via its own ::after so the wording stays
+   "Logo em breve" instead of "Foto em breve") rather than an invented
+   client name/logo. ------------------------------------------------------ */
 
-.sc-logo-carousel {
-	position: relative;
+.sc-logo-marquee {
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
 }
 
-.sc-logo-viewport {
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
-	-ms-overflow-style: none;
-}
-
-.sc-logo-viewport::-webkit-scrollbar {
-	display: none;
-}
-
-.sc-logo-track {
+.sc-logo-marquee-track {
 	display: flex;
+	width: max-content;
+	animation: sc-logo-scroll 26s linear infinite;
+}
+
+.sc-logo-marquee-half {
+	display: flex;
+	flex-shrink: 0;
 	align-items: center;
 	gap: 28px;
+	padding-right: 28px;
+}
+
+@keyframes sc-logo-scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		/* Exactly one half's width (the two halves are identical), so the
+		   loop lands back on its own starting frame with no visible jump. */
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-logo-marquee-track {
+		animation: none;
+	}
 }
 
 .sc-logo-slide {
@@ -1965,7 +1984,6 @@ a.sc-header-client-btn:hover {
 	background: var(--sc-mist-100);
 	border: 1.5px dashed var(--sc-line);
 	border-radius: var(--sc-radius);
-	scroll-snap-align: start;
 }
 
 .sc-logo-slide::after {
